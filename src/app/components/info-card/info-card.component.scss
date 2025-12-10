@@ -1,0 +1,43 @@
+.info {
+    width: 100%;
+    .info-card {
+        background: #fff;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #d9232d;
+        margin-bottom: 4px;
+    }
+
+    .info-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+
+            .label {
+                font-weight: normal;
+                color: #72777A;
+            }
+
+            .value {
+                font-weight: 600;
+                color: #090A0A;
+            }
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+    }
+}

@@ -1,0 +1,38 @@
+<mat-form-field [class]="{'form-field': true, 'mdc-notched-outline-disabled': disabled}" appearance="outline" floatLabel="always">
+    @if (label()) {<mat-label>{{ label() ? (label() | translate) : ''}}</mat-label>}
+
+    <mat-select hideSingleSelectionIndicator [formControl]="selectControl">
+        <div class="select-overlay-container">
+            <div class="custom-filter-container">
+                <div class="search">
+                    <input type="text" class="form-control txt-search" [formControl]="inputControl" (keydown.space)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()"/>
+                </div>
+            </div>
+
+            <div class="custom-select-options-container" containerSmoothScroll (scrolling)="onListScroll($event)">
+                @if (result.length == 0) {
+                    <mat-option [value]="null" disabled>
+                        {{ 'empty' | translate }}
+                    </mat-option>
+                }
+
+                @for (option of result; track $index) {
+                    <mat-option [value]="viewValue() ? option[viewValue()]?._id : option._id" (click)="onOptionSelected(option)">
+                        {{ viewValue() ? (option[viewValue()] | translateObject) : (option | translateObject) }}
+                    </mat-option>
+                }
+
+                @if (isLoading) {
+                    <div class="loading-spinner">
+                        <mat-spinner style="margin: 0 auto;" [strokeWidth]="4" [diameter]="34"></mat-spinner>
+                    </div>
+                }
+            </div>
+        </div>
+    </mat-select>
+
+    @if (prefixIcon()) {<mat-icon class="icon-select-picker" matPrefix>{{prefixIcon()}}</mat-icon>}
+    @else if (suffixIcon()) {<mat-icon class="icon-select-picker" matSuffix>{{suffixIcon()}}</mat-icon>}
+    @else if (prefixSvgIcon()) {<mat-icon class="icon-select-picker" matPrefix [svgIcon]="prefixSvgIcon()"></mat-icon>}
+    @else if (sufixSvgIcon()) {<mat-icon class="icon-select-picker" matSuffix [svgIcon]="sufixSvgIcon()"></mat-icon>}
+</mat-form-field>

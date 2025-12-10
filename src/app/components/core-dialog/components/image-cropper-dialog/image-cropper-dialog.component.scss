@@ -1,0 +1,48 @@
+img {
+    display: block;
+    max-width: 100%;
+}
+.cropper {
+  height: 500px;
+  max-height: 500px;
+}
+.cropper-action {
+    background-color: #FFF;
+    gap: 16px;
+    > div {
+        gap: 8px;
+        align-items: center;
+    }
+    mat-icon {
+        margin: 0;
+        font-size: 24px !important;
+    }
+}
+
+.wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    .cropper-action {
+        flex: 1;
+    }
+}
+
+.gutter {
+    gap: 1rem;
+}
+
+.action-group {
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.slider {
+    width: 300px;
+}
+
+.canvas {
+    width: 300px;
+    height: 375px;
+}

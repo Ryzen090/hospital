@@ -1,0 +1,28 @@
+<div class="container">
+    <div class="m-container">
+        <div class="row" [formGroup]="formGroup">
+            <div class="col-md-6 col-sm-12">
+                <app-select label="label.immunization" formControlName="immunization">
+                    @for (item of immunization_types; track $index) {
+                        <mat-option [value]="item.code">
+                            {{item.name | translate}}
+                        </mat-option>
+                    }
+                </app-select>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+                <app-date-picker label="label.given_date" formControlName="given_date"></app-date-picker>
+            </div>
+
+        </div>
+    </div>
+    @if (!data) {
+        <div class="row">
+            <div class="col-md-12 col-sm-12 d-flex-row gap-2 justify-content-end">
+                <app-button class="outline" svgIcon="save" (click)="onSaveAndNew()">{{"button.save_and_new"|translate}}</app-button>
+                <app-button svgIcon="save" (click)="onSaveAndClose()">{{"button.save_and_close"|translate}}</app-button>
+            </div>
+        </div>
+    }
+</div>

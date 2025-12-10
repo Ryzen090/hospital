@@ -1,0 +1,221 @@
+@use "../../../styles/variables.scss" as var;
+@use "sass:color";
+
+
+/* -------------------------------------------------------- */
+/* LOCAL CLASS */
+/* -------------------------------------------------------- */
+
+:host {
+    display: inline-block;
+}
+
+.button-svg-icon {
+    mat-icon {
+        line-height: 0;
+    }
+}
+
+.button-reverse {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: .5rem;
+
+    .mat-icon {
+        margin: 0 !important;
+    }
+}
+
+
+/* -------------------------------------------------------- */
+/* CLASS INPUT FROM PARENT COMPONENT */
+/* -------------------------------------------------------- */
+
+.outline {
+    border: none !important;
+    outline: none !important;
+
+    button {
+        background-color: transparent !important;
+        color: var.$primary-color !important;
+        border: 1.5px solid var.$primary-color !important;
+
+        svg[fill="none"] {
+            path {
+                stroke: var.$primary-color;
+            }
+        }
+
+        svg:not([fill="none"]) {
+            path {
+                fill: var.$primary-color;
+            }
+        }
+    }
+}
+
+.transparent {
+    border: none !important;
+    outline: none !important;
+
+    button {
+        background-color: transparent !important;
+        color: var.$primary-color !important;
+        border: none;
+        outline: none;
+
+        span {
+            text-decoration: underline;
+        }
+
+        svg[fill="none"] {
+            path {
+                stroke: var.$primary-color;
+            }
+        }
+
+        svg:not([fill="none"]) {
+            path {
+                fill: var.$primary-color;
+            }
+        }
+    }
+}
+
+.sub-breadscrumb {
+    border: none !important;
+    outline: none !important;
+
+    button {
+        background-color: transparent !important;
+        color: var.$primary-color !important;
+        border: none;
+        outline: none;
+        padding-left: 0;
+
+        span {
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 100%;
+        }
+
+        svg {
+            height: 24px !important;
+            width: 24px !important;
+            line-height: 0;
+        }
+
+        mat-icon {
+            height: auto !important;
+        }
+
+        svg[fill="none"] {
+            path {
+                stroke: var.$primary-color;
+            }
+        }
+
+        svg:not([fill="none"]) {
+            path {
+                fill: var.$primary-color;
+            }
+        }
+    }
+}
+
+
+/* -------------------------------------------------------- */
+/* CLASS BUILDER (FUNC, MIXIN) */
+/* -------------------------------------------------------- */
+
+@function contrast-color($color) {
+    $lightness: color.channel($color, "lightness", $space: hsl);
+
+    @if ($lightness > 50) {
+        @return black;
+
+    } @else {
+        @return white;
+    }
+}
+
+@mixin button-variant($name, $bg-color, $color: null) {
+    button {
+        &.#{$name} {
+            background-color: $bg-color !important;
+            color: if($color != null, $color, contrast-color($bg-color)) !important;
+            border: none;
+            outline: none;
+
+            svg[fill="none"] {
+                path {
+                    stroke: if($color != null, $color, contrast-color($bg-color)) !important;
+                }
+            }
+
+            svg:not([fill="none"]) {
+                path {
+                    fill: if($color != null, $color, contrast-color($bg-color)) !important;
+                }
+            }
+        }
+
+        &.outline.#{$name} {
+            background-color: transparent !important;
+            color: $bg-color !important;
+            outline: none;
+            border: 1.5px solid $bg-color !important;
+
+            svg[fill="none"] {
+                path {
+                    stroke: $bg-color !important;
+                }
+            }
+
+            svg:not([fill="none"]) {
+                path {
+                    fill: $bg-color !important;
+                }
+            }
+        }
+
+        &.transparent.#{$name} {
+            background-color: transparent !important;
+            color: $bg-color !important;
+            border: none;
+            outline: none;
+
+            svg[fill="none"] {
+                path {
+                    stroke: $bg-color !important;
+                }
+            }
+
+            svg:not([fill="none"]) {
+                path {
+                    fill: $bg-color !important;
+                }
+            }
+        }
+    }
+}
+
+
+// GENERATE BUTTON VARIANT
+@include button-variant("acknowledge", var.$acknowledge);
+@include button-variant("forward", var.$forward, white);
+@include button-variant("complete", var.$complete);
+@include button-variant("delay", var.$delay);
+@include button-variant("save-and-create", var.$save-and-create);
+@include button-variant("clear", var.$clear);
+@include button-variant("print", var.$print, white);
+@include button-variant("export", var.$export);
+@include button-variant("reset", var.$reset);
+@include button-variant("closed", var.$primary-color, white);
+@include button-variant("confirmed", var.$confirmed);
+@include button-variant("edit", var.$edit, white);
+@include button-variant("delete", var.$delete, white);
+@include button-variant("update", var.$update, white);
+@include button-variant("admission", var.$admission, white);
+@include button-variant("more_case", var.$more_case);

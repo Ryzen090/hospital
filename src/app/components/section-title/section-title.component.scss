@@ -1,0 +1,31 @@
+.section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+
+    h2 {
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 100%;
+        color: #090A0A;
+    }
+}
+mat-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.svg-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.icon {
+    font-size: 22px;
+    width: 20px;
+    height: 20px;
+}
+

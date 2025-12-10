@@ -1,0 +1,109 @@
+@use "../../../styles/variables.scss" as *;
+
+:host {
+    width: 100%;
+}
+
+.table-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    &.dialog-table {
+        height: calc(60vh - 100px);
+        max-height: fit-content;
+        overflow: auto;
+        padding: 0px;
+    }
+
+    table {
+        tr {
+            th {
+                border-bottom-style: dashed !important;
+            }
+
+            &:not(:last-child) {
+                td {
+                    border-bottom-style: dashed !important;
+                }
+            }
+
+        }
+    }
+}
+
+.m-table-container {
+    padding: 10px;
+    border-radius: 12px;
+    background-color: white;
+
+    table {
+        margin-bottom: 14px;
+    }
+}
+
+.show-shadow {
+    box-shadow: $primary-box-shadow;
+}
+
+.m-chip-center {
+    padding-left: 0px !important;
+}
+
+.action-col {
+    width: 100px !important;
+    text-align: center;
+}
+
+.excel-icon-button {
+    cursor: pointer;
+}
+
+.min-width-300 {
+    min-width: 300px !important;
+}
+
+.max-width-200 {
+    max-width: 200px !important;
+}
+
+.cash-display {
+    text-align: right !important;
+    padding-right: 4px;
+}
+
+.excel-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    align-items: center;
+    gap: 20px !important;
+}
+
+.sub-value {
+    display: flex;
+    flex-direction: column;
+
+    span:nth-child(2) {
+        color: #72777A;
+        font-size: 12px;
+    }
+}
+
+.m-chip-center {
+    .mdc-evolution-chip-set {
+        justify-content: center !important;
+    }
+}
+
+.barcode {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.menu mat-icon {
+    width: 20px;
+    height: 20px;
+}

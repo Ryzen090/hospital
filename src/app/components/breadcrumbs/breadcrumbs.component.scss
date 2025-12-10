@@ -1,0 +1,36 @@
+nav {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+
+  .breadcrumb {
+    display: flex;
+    gap: 0.3rem;
+    font-size: 17px;
+    align-items: center;
+    margin: 0;
+
+    a {
+      text-decoration: none;
+      color: #72777A;
+      font-weight: normal;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    span {
+      color: #090A0A;
+      font-weight: 600;
+    }
+
+    mat-icon {
+      --icon-size: 12px;
+      width: var(--icon-size);
+      height: var(--icon-size);
+      font-size: var(--icon-size);
+      color: gray;
+      margin: 0 4px;
+    }
+  }
+}

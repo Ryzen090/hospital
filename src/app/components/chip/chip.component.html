@@ -1,0 +1,22 @@
+<mat-chip-set>
+    <div class="chip-list-holder">
+        <mat-chip [class]="background() ? 'bg-' + ((class() || '') | lowercase) : ''">
+            <div class="chip-status">
+                <div class="m-{{ (class() || 'chip') | lowercase }} contain-status" [style.--color]="value()?.color_code"></div>
+                <div class="chip-value">
+                    <p>
+                        <ng-content></ng-content>
+                    </p>
+                    <!-- <p>
+            {{ (prefixWord() || '') + value() | lowercase | translate }}
+          </p> -->
+                    @if (sub_Value()) {
+                    <p class="sub-value">
+                        {{ (prefixWord() || '') + sub_Value() | lowercase | translate }}
+                    </p>
+                    }
+                </div>
+            </div>
+        </mat-chip>
+    </div>
+</mat-chip-set>

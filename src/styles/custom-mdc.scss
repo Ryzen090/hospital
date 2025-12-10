@@ -1,0 +1,194 @@
+@use "../styles/variables.scss" as *;
+@use "sass:color";
+
+
+/* MAT FORM FIELD */
+/* -------------------------------------------------------- */
+.mat-mdc-form-field {
+    width: 100%;
+}
+
+.mdc-notched-outline-disabled {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+        background-color: $form-disabled-color !important;
+    }
+
+    .mdc-notched-outline__leading {
+        $lighten: color.adjust($form-disabled-color, $lightness: 50%);
+        border-right: 1px solid $lighten !important;
+    }
+}
+
+
+/* MAT SELECT */
+/* -------------------------------------------------------- */
+.mat-mdc-select-panel {
+    padding: 0px !important;
+    overflow: hidden;
+}
+
+.mat-mdc-select-arrow-wrapper {
+    display: none !important;
+}
+
+.mat-mdc-option .mdc-list-item__primary-text {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+
+/* MAT ICON BUTTON */
+/* -------------------------------------------------------- */
+.mat-mdc-icon-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+
+    .mat-icon {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: var(--mdc-icon-button-icon-size);
+    }
+}
+
+
+/* MAT CHIP */
+/* -------------------------------------------------------- */
+.mat-mdc-chip {
+    white-space: nowrap;
+}
+
+.mat-mdc-chip:focus {
+    background: inherit;
+}
+
+.mat-mdc-chip-set {
+    margin: 4px 0px 4px -13px;
+}
+
+
+/* MAT DIALOG */
+/* -------------------------------------------------------- */
+.mat-mdc-dialog-surface {
+    border-radius: 10px !important;
+}
+
+.mat-mdc-dialog-container .mat-mdc-dialog-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #181D18 !important;
+    padding: 6px 0 !important;
+    display: flex;
+    align-items: center;
+}
+
+.mat-mdc-dialog-actions {
+    display: flex !important;
+    gap: 1rem !important;
+}
+
+
+/* MAT PAGINATOR */
+/* -------------------------------------------------------- */
+.mat-mdc-paginator-container {
+
+    /*  Formcontrol select page size  */
+    .mat-mdc-paginator-page-size {
+        .mat-mdc-paginator-page-size-label {
+            color: black !important;
+            font-size: 12px !important;
+        }
+
+        mat-form-field.mat-mdc-form-field {
+            width: 65px !important;
+
+            .mat-mdc-text-field-wrapper {
+                outline: none !important;
+                line-height: unset !important;
+                padding: 0 4px !important;
+
+                .mat-mdc-form-field-flex {
+                    .mdc-notched-outline {
+                        .mdc-notched-outline__leading {
+                            border-left: none !important;
+                            border-top: none !important;
+                            border-radius: unset !important;
+                        }
+
+                        .mdc-notched-outline__trailing {
+                            border-left: none !important;
+                            border-top: none !important;
+                            border-right: none !important;
+                            border-radius: unset !important;
+                        }
+                    }
+
+                    .mat-mdc-form-field-infix {
+                        min-height: unset !important;
+
+                        .mat-mdc-select {
+                            .mat-mdc-select-min-line {
+                                font-size: 12px !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /*  Pagaintion range action  */
+    .mat-mdc-paginator-range-actions {
+        .mat-mdc-paginator-range-label {
+            font-size: 12px !important;
+            font-weight: normal !important;
+            color: black !important;
+        }
+    }
+}
+
+.mat-mdc-option.mdc-list-item {
+    min-height: unset !important;
+    font-size: 12px !important;
+    line-height: 3em !important;
+    height: 3em !important;
+}
+
+.mat-mdc-paginator-touch-target::after {
+    content: "";
+    background-image: url(/icons/select-picker.svg);
+    background-repeat: no-repeat !important;
+    background-size: contain;
+    display: inline-block;
+    margin-left: 50px;
+    margin-top: 22px;
+    width: 10px;
+    height: 10px;
+}
+
+
+/* MAT PRPGRESS BAR */
+/* -------------------------------------------------------- */
+.mat-mdc-progress-bar {
+    border-radius: 10px !important;
+}
+
+.mdc-linear-progress__bar-inner {
+    border-radius: 10px !important;
+}
+
+.mdc-linear-progress__buffer {
+    border-radius: 10px !important;
+}
+
+
+/* MAT PROGRESS BAR */
+/* -------------------------------------------------------- */
+.mat-mdc-autocomplete-panel {
+    padding: 0 !important;
+}

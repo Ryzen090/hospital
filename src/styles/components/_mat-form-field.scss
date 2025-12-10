@@ -1,0 +1,31 @@
+@use "@angular/material" as mat;
+
+mat-form-field {
+    &.hide-subscript {
+        .mat-mdc-form-field-subscript-wrapper {
+            display: none;
+        }
+    }
+}
+
+.mat-form-hide-subscript {
+    .mat-mdc-form-field-subscript-wrapper {
+        display: none;
+    }
+}
+
+.invalid-form-custom {
+    mat-form-field {
+        @include mat.form-field-overrides(
+            (
+                outlined-outline-color: var(--mat-sys-error),
+                outlined-hover-outline-color: var(--mat-sys-error),
+                outlined-focus-outline-color: var(--mat-sys-error),
+            )
+        );
+    }
+}
+
+.opacity-50 {
+    opacity: 0.8 !important;
+}

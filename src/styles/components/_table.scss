@@ -1,0 +1,72 @@
+@use "../variables.scss" as var;
+@use "@angular/material" as mat;
+
+.table-form-custom {
+    border: 1px solid var.$border-color;
+    border-radius: 12px;
+
+    mat-form-field {
+        min-width: 64px;
+        @include mat.form-field-density(-5);
+        @include mat.form-field-overrides(
+            (
+                outlined-container-shape: 5px,
+            )
+        );
+    }
+
+    table {
+        tr {
+            @for $i from 5 through 17 {
+                td {
+                    &.width-#{$i} {
+                        width: $i * 1em;
+                    }
+                    app-input,
+                    app-select {
+                        &.width-#{$i} {
+                            & > * {
+                                width: $i * 1em;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &.my-table-custom {
+        table {
+            tr {
+                td, th {
+                    padding-inline: 8px;
+                }
+            }
+        }
+    }
+}
+
+.mat-table-custom {
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    table {
+        margin-bottom: 14px;
+
+        tr {
+            th {
+                border-bottom-style: dashed !important;
+            }
+
+            &:not(.mat-mdc-no-data-row) {
+                td {
+                    border-bottom: 1px dashed
+                        var(
+                            --mat-table-row-item-outline-color,
+                            var(--mat-sys-outline, rgba(0, 0, 0, 0.12))
+                        ) !important;
+                }
+            }
+        }
+    }
+}

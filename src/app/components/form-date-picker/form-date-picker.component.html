@@ -1,0 +1,79 @@
+<!-- <input (blur)="onTouched()" [max]="max" [min]="min" class="form-control" [matDatepickerFilter]="filter" (dateChange)="onDateChange($event)" [formControl]="control" [matDatepicker]="picker">
+<mat-datepicker-toggle class="picker mt-0" matIconSuffix [for]="picker"></mat-datepicker-toggle>
+<mat-datepicker
+     [startView]="startView"
+     (yearSelected)="onYearSelected($event, picker)"
+     (monthSelected)="onMonthSelected($event, picker)"
+     (closed)="onCloseDate()"
+     #picker
+></mat-datepicker> -->
+
+
+<!-- <mat-form-field appearance="outline" class="m-form-date show-outline no-prefix-icon" showErrorMessage>
+  <mat-label>{{'table.date' | translate}}</mat-label>
+  <input matInput (click)="date.open()" formControlName="invoice_date" [matDatepicker]="date" [max]="maxDate" [min]="minDate" readonly />
+  <mat-datepicker #date
+      panelClass="month-year-picker"
+      (monthSelected)="setMonthAndYear($event, date)"
+      startView="multi-year">
+  </mat-datepicker>
+</mat-form-field> -->
+
+
+<mat-form-field [class]="{'form-field': true, 'mdc-notched-outline-disabled': disabled}" appearance="outline" floatLabel="always">
+    @if (label()) {<mat-label>{{label() | translate}}</mat-label>}
+
+    <input
+      matInput
+      (click)="picker.open()"
+      [max]="max"
+      [min]="min"
+      [matDatepickerFilter]="filter"
+      [formControl]="control"
+      [matDatepicker]="picker"
+      (dateChange)="onDateChange($event)"
+      [errorStateMatcher]="matcher"
+      (blur)="onBlur()"
+      [required]="required()">
+
+
+    @if (prefixIcon()) {
+      <mat-datepicker-toggle matIconPrefix [for]="picker">
+          <mat-icon class="icon-date-picker" [class.invalid]="ctr?.touched && ctr?.invalid" [class.icon-disabled]="disabled" matDatepickerToggleIcon>{{prefixIcon()}}</mat-icon>
+      </mat-datepicker-toggle>
+
+
+    } @else if (suffixIcon()) {
+      <mat-datepicker-toggle matIconSuffix [for]="picker">
+        <mat-icon class="icon-date-picker" [class.invalid]="ctr?.touched && ctr?.invalid" [class.icon-disabled]="disabled" matDatepickerToggleIcon>{{suffixIcon()}}</mat-icon>
+      </mat-datepicker-toggle>
+
+
+    } @else if (prefixSvgIcon()) {
+      <mat-datepicker-toggle matIconPrefix [for]="picker">
+        <mat-icon class="icon-date-picker" [class.invalid]="ctr?.touched && ctr?.invalid" [class.icon-disabled]="disabled" matDatepickerToggleIcon [svgIcon]="prefixSvgIcon()"></mat-icon>
+      </mat-datepicker-toggle>
+
+
+    } @else if (sufixSvgIcon()) {
+      <mat-datepicker-toggle matIconSuffix [for]="picker">
+        <mat-icon class="icon-date-picker" [class.invalid]="ctr?.touched && ctr?.invalid" [class.icon-disabled]="disabled" matDatepickerToggleIcon [svgIcon]="sufixSvgIcon()"></mat-icon>
+      </mat-datepicker-toggle>
+
+
+    }
+
+
+    <mat-datepicker
+      #picker
+      [startView]="startView"
+      (yearSelected)="onYearSelected($event, picker)"
+      (monthSelected)="onMonthSelected($event, picker)"
+      (closed)="onCloseDate()"
+      [disabled]="disabled">
+    </mat-datepicker>
+    <!-- @if (ctr?.touched && ctr?.invalid) {
+        <mat-error>
+        </mat-error>
+    } -->
+</mat-form-field>

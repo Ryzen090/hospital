@@ -1,0 +1,11 @@
+<div class="container mt-0 pb-0">
+    <app-filtering (filterEventSig)="onSearch($event)"></app-filtering>
+</div>
+
+<mat-dialog-content>
+    <app-table-template
+        [setup]="listTable"
+        (onPageChange)="onPageChange($event)"
+        (onChoose)="onChoosePatient($event)">
+    </app-table-template>
+</mat-dialog-content>

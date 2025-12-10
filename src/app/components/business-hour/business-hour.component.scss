@@ -1,0 +1,16 @@
+.table-data {
+  font-weight: bold;
+}
+.table {
+  border: 1px solid #72777a; /* ← add width + style */
+  border-radius: 10px;
+  padding: 18px;
+  width: 80%;
+  border-collapse: collapse; /* optional: removes spacing between cells */
+}
+
+.table th,
+.table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}

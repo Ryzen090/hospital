@@ -1,0 +1,16 @@
+<div class="row">
+    <div class="col-md-10 col-sm-12">
+        <app-input
+            [formControl]="searchControl"
+            [isButtonIcon]="true"
+            (keyup.enter)="onSelectNssfMember()">
+        </app-input>
+    </div>
+    <div class="col-md-2 col-sm-12 mt-1">
+        @if (!isReset) {
+            <app-button icon="search" (click)="onSelectNssfMember()">Choose</app-button>
+        } @else {
+            <app-button svgIcon="clear" (click)="onResetSearch()" class="reset">Reset</app-button>
+        }
+    </div>
+</div>

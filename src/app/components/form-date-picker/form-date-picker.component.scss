@@ -1,0 +1,57 @@
+@use "../../../styles/variables.scss" as *;
+
+:host {
+    display: block;
+}
+
+.mat-datepicker-content {
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px !important;
+}
+
+.icon-date-picker {
+    --icon-size: 18px;
+    font-size: var(--icon-size) !important;
+    width: var(--icon-size) !important;
+    height: var(--icon-size) !important;
+    transition: .2s ease-in-out;
+    transform: rotate(0);
+}
+.invalid {
+    --icon-size: 18px;
+    font-size: var(--icon-size) !important;
+    width: var(--icon-size) !important;
+    height: var(--icon-size) !important;
+    transition: .2s ease-in-out;
+    transform: rotate(0);
+    svg[fill="none"] {
+        path {
+            stroke: $primary-color;
+        }
+    }
+
+    svg:not([fill="none"]) {
+        path {
+            fill: $primary-color;
+        }
+    }
+}
+
+.icon-disabled {
+    --icon-size: 18px;
+    font-size: var(--icon-size) !important;
+    width: var(--icon-size) !important;
+    height: var(--icon-size) !important;
+    transition: .2s ease-in-out;
+    transform: rotate(0);
+    svg[fill="none"] {
+        path {
+            stroke: $form-border-color;
+        }
+    }
+
+    svg:not([fill="none"]) {
+        path {
+            fill: $form-border-color;
+        }
+    }
+}

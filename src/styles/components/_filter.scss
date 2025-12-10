@@ -1,0 +1,45 @@
+@use "@angular/material" as mat;
+
+.filtering {
+    mat-form-field {
+        width: 248px;
+        min-width: 248px;
+        background-color: #fff;
+        
+        &.mat-select {
+            &:not(.empty) {
+                mat-icon {
+                    transition: transform 300ms linear;
+                }
+
+                &.mat-focused {
+                    mat-icon {
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+        }
+
+        .mat-mdc-form-field-subscript-wrapper {
+            display: none;
+        }
+    }
+
+
+
+    &__searchbar {
+        @include mat.form-field-density(-5);
+        @include mat.form-field-overrides(
+            (
+                filled-container-color: #fff,
+                filled-caret-color: #000,
+                filled-focus-active-indicator-color: #757575,
+                filled-active-indicator-color: #757575,
+            )
+        );
+
+        .mat-mdc-form-field-subscript-wrapper {
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,67 @@
+$logo-size: 84px;
+
+.wrapper {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    .relative {
+        position: relative;
+
+        .remove-profile-btn {
+            $pose: 0px;
+
+            position: absolute;
+            top: $pose;
+            right: $pose;
+        }
+
+        .image-wrapper {
+            width: $logo-size;
+            height: $logo-size;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            img {
+                width: 100%;
+            }
+
+            .default-image {
+                mat-icon {
+                    width: $logo-size;
+                    height: $logo-size;
+                }
+            }
+        }
+    }
+
+    .description {
+        p {
+            margin: 0;
+
+            &:nth-child(1) {
+                font-size: 16px;
+                color: #181D18;
+                font-weight: 500;
+            }
+
+            &:nth-child(2) {
+                font-size: 14px;
+                color: #181D1880;
+                font-weight: 400;
+            }
+        }
+    }
+
+    .actions {
+        display: flex;
+        app-button {
+            &:last-child {
+                margin-left: 1rem;
+            }
+        }
+    }
+}

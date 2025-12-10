@@ -1,0 +1,13 @@
+<div class="section">
+    <div class="pb-2">
+        @if (icon()) {
+        <mat-icon class="icon">{{icon()}}</mat-icon>
+        }
+        @if (svg()) {
+        <mat-icon class="svg-icon" [svgIcon]="svg()"></mat-icon>
+        }
+    </div>
+    <h2>
+        <ng-content></ng-content>
+    </h2>
+</div>

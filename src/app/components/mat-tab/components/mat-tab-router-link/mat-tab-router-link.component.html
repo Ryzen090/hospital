@@ -1,0 +1,10 @@
+<nav mat-tab-nav-bar [tabPanel]="tabPanel" mat-stretch-tabs="false">
+    <a *ngFor="let tab of enableTabsSig()" mat-tab-link [routerLink]="tab.route" routerLinkActive
+        #rla="routerLinkActive" [active]="rla.isActive" (click)="tabClickSig.emit(tab)">
+        {{ tab.label |translate}}
+    </a>
+</nav>
+
+<mat-tab-nav-panel #tabPanel>
+    <ng-content></ng-content>
+</mat-tab-nav-panel>

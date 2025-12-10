@@ -1,0 +1,57 @@
+<div [formGroup]="form">
+    <div class="row mt-3">
+        <div class="col-md-3 col-sm-12">
+            <app-select label="label.address.city_province" [formControl]="form.controls.city_provinces" (selectChange)="onProvinceChange($event)">
+                @for (item of provinces; track $index) {
+                    <mat-option [value]="item._id">
+                        {{ item | translateObject: lang}}
+                    </mat-option>
+                }
+            </app-select>
+        </div>
+
+        <div class="col-md-3 col-sm-12">
+            <app-select label="label.address.district" [formControl]="form.controls.districts" (selectChange)="onDistrictChange($event)">
+                @for (item of districts; track $index) {
+                    <mat-option [value]="item._id">
+                        {{ item | translateObject: lang}}
+                    </mat-option>
+                }
+            </app-select>
+        </div>
+
+        <div class="col-md-3 col-sm-12">
+            <app-select label="label.address.commune" [formControl]="form.controls.communes" (selectChange)="onCommuneChange($event)">
+                @for (item of communes; track $index) {
+                    <mat-option [value]="item._id">
+                        {{ item | translateObject: lang}}
+                    </mat-option>
+                }
+            </app-select>
+        </div>
+
+        <div class="col-md-3 col-sm-12">
+            <app-select label="label.address.village" [formControl]="form.controls.villages">
+                @for (item of villages; track $index) {
+                    <mat-option [value]="item._id">
+                        {{ item | translateObject: lang}}
+                    </mat-option>
+                }
+            </app-select>
+        </div>
+
+        <div class="col-md-3 col-sm-12">
+            <app-input label="label.address.street_number" [formControl]="form.controls.street"></app-input>
+        </div>
+
+        <div class="col-md-3 col-sm-12">
+            <app-input label="label.address.house_number" [formControl]="form.controls.house_number"></app-input>
+        </div>
+    </div>
+
+    <!-- <div class="row">
+        <div class="col-md-12">
+            <app-input label="Address" [formControl]="form.controls.address"></app-input>
+        </div>
+    </div> -->
+</div>

@@ -1,0 +1,16 @@
+.table-form-custom {
+    &.radiology-config-table{
+        tbody {
+            tr {
+                td {
+                    &:not(.action-col) {
+                        .table-action-btns {
+                            justify-content: flex-start;
+                            
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

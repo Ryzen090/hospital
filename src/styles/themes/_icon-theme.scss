@@ -1,0 +1,40 @@
+@use "@angular/material" as mat;
+@use "../variables.scss" as var;
+
+mat-icon {
+    &[color="accent"],
+    &.mat-accent {
+        @include mat.icon-overrides(
+            (
+                color: var.$delay,
+            )
+        );
+    }
+
+    &[color="primary"],
+    &.mat-primary {
+        @include mat.icon-overrides(
+            (
+                color: var.$primary-color,
+            )
+        );
+    }
+
+    &[color="warn"],
+    &.mat-warn {
+        @include mat.icon-overrides(
+            (
+                color: #e93d40,
+            )
+        );
+    }
+
+    &[color="active"],
+    &.mat-active {
+        @include mat.icon-overrides(
+            (
+                color: var.$complete,
+            )
+        );
+    }
+}

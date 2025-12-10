@@ -1,0 +1,11 @@
+<div [ngClass]="colSize" class="info">
+    <div class="info-card">
+        <h3 class="title">{{ title }}</h3>
+        <ul class="info-list">
+            <li *ngFor="let item of data">
+                <span class="label">{{ item.label }}</span>
+                <span class="value">{{ item.value }}</span>
+            </li>
+        </ul>
+    </div>
+</div>

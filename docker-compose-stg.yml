@@ -1,0 +1,6 @@
+services:
+  application:
+    image: registry.polygram-solutions.com/nssf-hos-fo-staging:latest
+    ports:
+      - "10016:80"
+    restart: always

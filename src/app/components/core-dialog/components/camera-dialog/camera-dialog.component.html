@@ -1,0 +1,59 @@
+<mat-dialog-content>
+    @if (unsupported) {
+        <div class="no-device">
+            <mat-icon class="m-0 camera-icon mb-3">support_agent</mat-icon>
+            <p class="error">{{ 'camera.unsupported' | translate }}</p>
+        </div>
+
+    } @else {
+
+        @if (nodevice) {
+            <div class="no-device">
+                <mat-icon class="m-0 mb-3 camera-icon">no_photography</mat-icon>
+                <p class="mb-3">{{ 'camera.no_connected' | translate }}</p>
+                <app-button icon="refresh" (click)="initCamera()">
+                    {{ 'action.recheck' | translate }}
+                </app-button>
+            </div>
+
+        } @else {
+            <div class="camera-container">
+                @if (imageSource) {
+                    <img [src]="imageSource">
+                    <div class="camera-control">
+                        <app-icon-button icon="replay" class="camera-capture" (click)="onReset()"></app-icon-button>
+                        <app-icon-button icon="check" class="camera-capture approve" (click)="onDone()"></app-icon-button>
+                    </div>
+
+                } @else {
+                    <video autoplay #cameraView (loadedmetadata)="onVideoMetaDataLoaded()"></video>
+                    <div class="camera-control">
+                        <app-icon-button icon="photo_camera" class="camera-capture" (click)="onCapture()"></app-icon-button>
+                    </div>
+
+                }
+            </div>
+
+            <div class="row mt-3" [formGroup]="form">
+                <div class="m-form form-group col-6">
+                    <app-select label="Devices" formControlName="device" (selectChange)="onDeviceSelectionChange()">
+                        @for (item of devices; track $index;) {
+                            <mat-option [value]="item.deviceId">{{ item.label }}</mat-option>
+                        }
+                    </app-select>
+                </div>
+
+                <div class="m-form form-group col-4">
+                    <app-select label="Resolutions" formControlName="resolution" (selectChange)="onResolutionSelectionChange()">
+                        @for (resolu of RESOLUTIONS | customKeyValue; track $index) {
+                            <mat-option [value]="resolu.key">
+                                {{ resolu.value.width.exact }} &times; {{ resolu.value.height.exact }}
+                            </mat-option>
+                        }
+                    </app-select>
+                </div>
+            </div>
+        }
+
+    }
+</mat-dialog-content>

@@ -1,0 +1,83 @@
+<div class="container">
+    <div class="m-container bg-normal">
+        <div class="row">
+            <div class="title color-black">
+                {{'Request Consent from patient' | translate}}
+            </div>
+        </div>
+        <div class="row content">
+            <div class="col-md-6 col-sm-12 p-0">
+                <div class="content-divider">
+                    <div class="title">
+                        {{'Physical Consent' | translate}}
+                    </div>
+                    <div class="content-detail">
+                        <div class="detail">
+                            <span class="step-title">Step1: </span>
+                            <a href="">Click Here</a>
+                            <span>to download sample file.</span>
+                        </div>
+                        <div class="detail">
+                            <span class="step-title">Step2: </span>
+                            <span>The patient must sign the form to acknowledge their consent then reupload the completed form.</span>
+                        </div>
+                        <div class="detail">
+                            <span class="step-title">Step3: </span>
+                            <span>Waiting for approval to proceed. </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 mt-3 p-3">
+                    <div class="upload-dropper form-group" draggable="true" (drop)="onDropFile($event);"
+                        (dragover)="$event.preventDefault()">
+                        <div class="photo-excel">
+                            <img src="/icons/upload.svg" alt="upload">
+                        </div>
+                        <div class="upload-picker">
+                            <input id="file" type="file" hidden #file (change)="onUploadFile($event)"
+                                accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel">
+
+
+                            <div class="description">
+                                @if (fileInfo?.name) {
+                                    <span>{{ fileInfo?.name }}</span>
+                                }
+                                @if (!fileInfo?.name) {
+                                    <div class="d-flex gap-1">
+                                        <span>Click</span>
+                                        <div class="underline">
+                                            <a (click)="file.value = ''; file.click()">Browse</a>
+                                        </div>
+                                        <span>or drag and drop</span>
+                                    </div>
+                                    <span class="file-size">Max file size: 2MB</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 mt-3">
+                    <app-button svgIcon="forward" (click)="onSendRequest()">{{'Send Request'}}</app-button>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-sm-12 p-0 m-0 border-left">
+                <div class="content-divider">
+                    <div class="title">
+                        {{'Electronic Consent' | translate}}
+                    </div>
+                    <div class="description">
+                        <div class="img-finger">
+                            <img src="/icons/finger_scan.svg" alt="finger_scan">
+                        </div>
+                        <span class="span-title">Request for approval</span>
+                        <span>Send permission request to patient’s mobile application</span>
+                        <div class="col-md-12 col-sm-12 mt-3">
+                            <app-button svgIcon="forward" (click)="onSendRequest()">{{'Send Request'}}</app-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

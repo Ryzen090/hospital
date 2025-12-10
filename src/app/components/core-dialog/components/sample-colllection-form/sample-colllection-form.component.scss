@@ -1,0 +1,34 @@
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+
+    thead, tbody {
+        vertical-align: middle;
+    }
+
+    th {
+        text-align: center;
+        padding: 10px;
+        border: 1px solid #0000000D;
+        color: #404446;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 100%;
+        height: 50px;
+    }
+
+    td {
+        padding: 0px 10px;
+        border: 1px solid #0000000D;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 100%;
+        color: #404446;
+    }
+
+    .category {
+        max-width: 40%;
+        width: 35%;
+    }
+}

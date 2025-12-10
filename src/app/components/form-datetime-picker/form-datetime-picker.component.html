@@ -1,0 +1,34 @@
+<mat-form-field class="form-field" appearance="outline" floatLabel="always">
+    @if (label()) {
+    <mat-label>{{ label() | translate }}</mat-label>
+    }
+
+    <input matInput (click)="picker.open()" [max]="max()" [min]="min()" [formControl]="datetimeControl"
+        [ngxMatDatetimePicker]="picker" (dateChange)="onDateChange()" />
+
+    @if (prefixIcon()) {
+    <mat-datepicker-toggle matIconPrefix [for]="$any(picker)">
+        <mat-icon class="icon-date-picker" matDatepickerToggleIcon>
+            {{ prefixIcon() }}
+        </mat-icon>
+    </mat-datepicker-toggle>
+    } @else if (suffixIcon()) {
+    <mat-datepicker-toggle matIconSuffix [for]="$any(picker)">
+        <mat-icon class="icon-date-picker" matDatepickerToggleIcon>
+            {{ suffixIcon() }}
+        </mat-icon>
+    </mat-datepicker-toggle>
+    } @else if (prefixSvgIcon()) {
+    <mat-datepicker-toggle matIconPrefix [for]="$any(picker)">
+        <mat-icon class="icon-date-picker" matDatepickerToggleIcon [svgIcon]="prefixSvgIcon()"></mat-icon>
+    </mat-datepicker-toggle>
+    } @else if (suffixSvgIcon()) {
+    <mat-datepicker-toggle matIconSuffix [for]="$any(picker)">
+        <mat-icon class="icon-date-picker" matDatepickerToggleIcon [svgIcon]="suffixSvgIcon()"></mat-icon>
+    </mat-datepicker-toggle>
+    }
+
+    <ngx-mat-datetime-picker
+        [enableMeridian]="!!datetimeControl.value"
+        #picker></ngx-mat-datetime-picker>
+</mat-form-field>

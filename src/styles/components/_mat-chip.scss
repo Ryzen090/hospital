@@ -1,0 +1,18 @@
+@use "@angular/material" as mat;
+@use "../variables.scss" as var;
+
+// Customize the entire app. Change :root to your selector if you want to scope the styles.
+.mat-chip-standard {
+    @include mat.chips-overrides(
+        (
+            elevated-container-color: #e93d401a,
+            container-shape-radius: "50px",
+            label-text-color: #e93d40,
+            focus-outline-color: transparent,
+        )
+    );
+
+    mat-chip-grid {
+        margin: 0;
+    }
+}

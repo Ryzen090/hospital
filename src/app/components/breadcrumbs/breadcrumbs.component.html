@@ -1,0 +1,25 @@
+<!-- <h1>{{rootTitle()}}</h1> -->
+
+<nav class="text-sm">
+  <ul class="breadcrumb">
+    @for (breadcrumb of breadcrumbs; track $index; let last = $last; let first = $first;) {
+      <!-- @if (!breadcrumb.skipBreadcrumb) { -->
+        <li>
+          @if (!last) {
+            <a [routerLink]="breadcrumb.url">
+              {{ breadcrumb.label | translate }}
+            </a>
+
+          } @else {
+            <span>{{ breadcrumb.label | translate }}</span>
+
+          }
+        </li>
+
+        @if (!last) {
+          <mat-icon>arrow_forward_ios</mat-icon>
+        }
+      <!-- } -->
+    }
+  </ul>
+</nav>

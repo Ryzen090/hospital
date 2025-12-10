@@ -1,0 +1,18 @@
+<div class="container mt-0 pb-0" [formGroup]="formGroup">
+    <div class="row">
+        <div class="col-md-4 col-sm-4">
+            <app-input formControlName="search" label="button.search"  placeholder="UPID, ID Card, Name..." prefixIcon="search"></app-input>
+        </div>
+        <!-- <div class="col-md-8 col-sm-6 mt-2">
+            <app-button class="float-end" icon="add" (click)="onAddVisit()">Add Visit</app-button>
+        </div> -->
+    </div>
+</div>
+
+<mat-dialog-content>
+    <app-table-template
+        [setup]="listTable"
+        (onPageChange)="onPageChange($event)"
+        (onChoose)="onChoosePatient($event)">
+    </app-table-template>
+</mat-dialog-content>

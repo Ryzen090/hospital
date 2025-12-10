@@ -1,0 +1,17 @@
+<mat-dialog-content>
+    <div class="container pb-0">
+        <div class="m-container d-flex align-items-center justify-content-center flex-column px-0">
+            <div class="message">
+                <img src="/icons/question.svg" alt="question" class="question-icon" />
+                <h2>Patient already have visit</h2>
+                <p>By click <span>APPROVE</span> below, You will close old visit and create another one</p>
+            </div>
+            <div class="detail">
+                <app-patient-detail-card [data]="data?.inject_data"></app-patient-detail-card>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <app-button svgIcon="save" (click)="onCloseCreateNew()">{{"button.close_and_create_new"|translate}}</app-button>
+</mat-dialog-actions>

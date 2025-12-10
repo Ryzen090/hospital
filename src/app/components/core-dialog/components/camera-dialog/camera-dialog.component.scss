@@ -1,0 +1,81 @@
+@use "../../../../../styles/variables.scss" as *;
+
+video,
+img {
+    width: 100%;
+    max-inline-size: 100%;
+    aspect-ratio: 2;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.camera-container {
+    position: relative;
+}
+
+.camera-control {
+    position: absolute;
+    bottom: 0;
+    padding: 8px 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.camera-capture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+
+    mat-icon {
+        margin: 0;
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 28px !important;
+        line-height: 1;
+    }
+
+    &.approve {
+        background-color: #00ae00;
+        color: #fff;
+
+        mat-icon {
+            color: black !important;
+        }
+    }
+}
+
+.row {
+    width: 100%;
+}
+
+.gap-3 {
+    gap: 1rem;
+}
+
+.no-device {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 32px 24px;
+
+    p {
+        font-size: 16px;
+        color: $primary-color;
+    }
+
+    .camera-icon {
+        width: 86px;
+        height: 86px;
+        font-size: 86px;
+    }
+
+    // gap: ;
+}

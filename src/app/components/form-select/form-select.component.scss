@@ -1,0 +1,112 @@
+@use "../../../styles/variables.scss" as *;
+
+:host {
+    display: block;
+}
+
+.select-overlay-container {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+
+    .custom-select-options-container {
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 10;
+
+        .search {
+            width: 100% !important;
+            padding: 4px 4px;
+        }
+
+        .form-control {
+            font-size: 14px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            position: relative;
+            text-align: start;
+            outline: none;
+            padding: 10px 8px;
+        }
+    }
+
+    .select-options {
+        height: calc(100% - 54px);
+        overflow: auto;
+    }
+}
+
+// .select-overlay-container-none-search {
+//   height: 100%;
+//   overflow: hidden;
+//   position: relative;
+//   .select-options {
+//     // height: calc(100% - 5px);
+//     // overflow: auto;
+//   }
+// }
+
+.icon-select-picker {
+    --icon-size: 14px;
+    font-size: var(--icon-size) !important;
+    width: var(--icon-size) !important;
+    height: var(--icon-size) !important;
+    transition: .2s ease-in-out;
+    transform: rotate(0);
+}
+
+.icon-invalid {
+    --icon-size: 14px;
+    font-size: var(--icon-size) !important;
+    width: var(--icon-size) !important;
+    height: var(--icon-size) !important;
+    transition: .2s ease-in-out;
+    transform: rotate(0);
+
+    svg[fill="none"] {
+        path {
+            stroke: $primary-color;
+        }
+    }
+
+    svg:not([fill="none"]) {
+        path {
+            fill: $primary-color;
+        }
+    }
+}
+
+.overlay-open {
+    transform: rotate(180deg);
+}
+
+.form-control:focus {
+    border-color: black;
+    box-shadow: none !important;
+}
+
+.disabled {
+    svg[fill="none"] {
+        path {
+            stroke: $form-border-color;
+        }
+    }
+
+    svg:not([fill="none"]) {
+        path {
+            fill: $form-border-color;
+        }
+    }
+}
+
+.required::after {
+    content: '*';
+    color: $primary-color;
+    margin-left: -2px;
+}
+
+.validate::after {
+    content: '*';
+    margin-left: -2px;
+}

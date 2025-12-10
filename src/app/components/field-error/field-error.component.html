@@ -1,0 +1,46 @@
+@if (control().touched && control().errors; as errors) {
+  @if (errors["required"]) {
+    <mat-error [@enterAnimation]>
+      {{ customMessage()["required"] || "error_message.required" | translate }}
+    </mat-error>
+  } @else if (errors["email"]) {
+    <mat-error [@enterAnimation]>
+      {{ customMessage()["email"] || "error_message.invalid_email" | translate }}
+    </mat-error>
+  } @else if (errors["max"]) {
+    <mat-error [@enterAnimation]>
+      {{
+        customMessage()["max"] || "error_message._invalid_max_value"
+          | translate: { max: errors["max"].max }
+      }}
+    </mat-error>
+  } @else if (errors["min"]) {
+    <mat-error [@enterAnimation]>
+      {{
+        customMessage()["min"] || "error_message._invalid_min_value"
+          | translate: { min: errors["min"].min }
+      }}
+    </mat-error>
+  } @else if (errors["minlength"]) {
+    <mat-error [@enterAnimation]>
+      {{ customMessage()["minlength"] || "error_message.short_value" | translate }}
+    </mat-error>
+  } @else if (errors["password_unmatch"]) {
+    <mat-error [@enterAnimation]>
+      {{
+        customMessage()["password_unmatch"] || "error_message.unmatch_password"
+          | translate
+      }}
+    </mat-error>
+  } @else if (errors["pattern"]) {
+    <mat-error [@enterAnimation]>
+      {{ customMessage()["pattern"] || "error_message.invalid_value" | translate }}
+    </mat-error>
+  } @else if (errors["message"]) {
+    <mat-error [@enterAnimation]>
+      {{ errors["message"] | translate }}
+    </mat-error>
+  }
+} @else {
+  <ng-content></ng-content>
+}

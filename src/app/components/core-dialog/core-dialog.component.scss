@@ -1,0 +1,84 @@
+.svg-icon {
+    height: 26px;
+    width: 100%;
+    margin-bottom: 6px;
+    margin-left: 10px;
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0000000F;
+    border-radius: 0px !important;
+    overflow: hidden;
+    padding-left: 16px;
+    padding-right: 10px;
+}
+
+
+
+/**************************************************
+   ANIMATE ICON QUESTION
+**************************************************/
+
+@keyframes animate-question-stroke-1 {
+    0% {
+        stroke-dashoffset: 52.272560119628906px;
+        stroke-dasharray: 52.272560119628906px;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        stroke-dasharray: 52.272560119628906px;
+    }
+}
+
+.svg-question-1 {
+    animation: animate-question-stroke-1 0.5s cubic-bezier(0.47, 0, 0.745, 0.715) 0s both,
+        animate-question-fill-1 0.7s cubic-bezier(0.47, 0, 0.745, 0.715) 0.8s both;
+}
+
+@keyframes animate-question-stroke-2 {
+    0% {
+        stroke-dashoffset: 13.627599716186523px;
+        stroke-dasharray: 13.627599716186523px;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        stroke-dasharray: 13.627599716186523px;
+    }
+}
+
+.svg-question-2 {
+    animation: animate-question-stroke-2 0.5s cubic-bezier(0.47, 0, 0.745, 0.715) 0.12s both,
+        animate-question-fill-2 0.7s cubic-bezier(0.47, 0, 0.745, 0.715) 0.9s both;
+}
+
+@keyframes animate-question-stroke-3 {
+    0% {
+        stroke-dashoffset: 8.284070014953613px;
+        stroke-dasharray: 8.284070014953613px;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        stroke-dasharray: 8.284070014953613px;
+    }
+}
+
+@keyframes animate-question-fill-3 {
+    0% {
+        fill: transparent;
+    }
+
+    100% {
+        fill: rgba(70, 61, 151, 0.8);
+    }
+}
+
+.svg-question-3 {
+    animation: animate-question-stroke-3 0.5s cubic-bezier(0.47, 0, 0.745, 0.715) 0.24s both,
+        animate-question-fill-3 0.7s cubic-bezier(0.47, 0, 0.745, 0.715) 0.45s both;
+}

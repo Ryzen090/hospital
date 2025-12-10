@@ -1,0 +1,44 @@
+@use "../variables.scss" as var;
+@use "button_types" as *;
+
+button {
+    &[color="accent"],
+    &.mat-accent {
+        @include set-button-color(var.$delay);
+    }
+
+    &[color="primary"],
+    &.mat-primary {
+        @include set-button-color(var.$primary-color);
+    }
+
+    &[color="warn"],
+    &.mat-warn {
+        @include set-button-color(#e93d40);
+    }
+
+    &[color="active"],
+    &.mat-active {
+        @include set-button-color(var.$complete);
+    }
+
+    &[color="base"],
+    &.mat-base {
+        @include set-button-color(var.$color-black);
+    }
+
+    &[color="export"],
+    &.mat-export {
+        @include set-button-color(var.$export);
+    }
+
+    &[color="forward"],
+    &.mat-forward {
+        @include set-button-color(var.$forward);
+    }
+
+    &[color="print"],
+    &.mat-print {
+        @include set-button-color(var.$print);
+    }
+}

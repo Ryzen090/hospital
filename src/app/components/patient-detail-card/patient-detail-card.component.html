@@ -1,0 +1,138 @@
+<mat-card class="card">
+    <mat-card-content class="d-flex p-0 align-items-center justify-content-between flex-wrap gap-2">
+        <section class="d-flex align-items-center gap-3 flex-wrap">
+            <div class="image-card">
+                @if(data()?.patient_profiles?.profile_image?._id ||
+                data()?.patient_profiles?.profile_image) {
+                <img mat-card-sm-image [src]="
+                        $any(
+                            data()?.patient_profiles?.profile_image?._id ||
+                                data()?.patient_profiles?.profile_image
+                        ) | staticFile : 'm'
+                    " alt="user profile picture" class="rounded-4 object-fit-cover"
+                    onerror="this.onerror=null;this.src='/images/default_profile.png';" />
+                } @else {
+                <img mat-card-sm-image src="
+                /images/default_profile.png " class="rounded-4 object-fit-cover" />
+                }
+            </div>
+            <div class="grid row-gap-2">
+                <mat-card-title class="main-title d-flex align-items-center row-gap-2 column-gap-3 flex-wrap">
+                    <h5>
+                        <strong>{{
+                            data()?.patient_profiles
+                            | fullName : translate.currentLang
+                            }}</strong>
+                    </h5>
+
+                    @if(data()?.is_nssf === 1) {
+                    <span class="nssf-icon d-flex align-items-center column-gap-1">
+                        <mat-icon>verified</mat-icon>
+                        <span>NSSF</span>
+                        @if(data()?.patient_profiles?.nssf_id; as nssfId) {
+                            <span>({{nssfId}})</span>
+                        }
+                    </span>
+                    }
+                </mat-card-title>
+                <section class="d-flex align-items-center row-gap-2 column-gap-3 flex-wrap">
+                    <div>
+                        <span class="opacity-50">{{"label.patient.upid"|translate}}: </span>
+                        <span>{{ data()?.patient_profiles?.upid || "-" }}</span>
+                    </div>
+                    <div>
+                        <span class="opacity-50">{{ "label.patient.age" | translate }}:
+                        </span>
+                        <span>
+                            <ng-container>
+                                {{
+                                (data()?.patient_profiles
+                                | agePipe: translate.currentLang : 'ageGender') || "-"
+                                }}
+                            </ng-container>
+                        </span>
+                    </div>
+                    <div>
+                        <span class="opacity-50">{{ "label.patient.phone" | translate }}:
+                        </span>
+                        <span>
+                            {{ data()?.patient_profiles?.phone_number || "-" }}
+                        </span>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        @if(data()?.status?.name) {
+        <section class="bg-white rounded-pill status-card">
+            <span class="value d-flex align-items-center gap-2">
+                <span class="patient-status" [style.backgroundColor]="data()?.status?.color_code"></span>
+                <span>{{ data().status.name | titlecase }}</span>
+            </span>
+        </section>
+        }
+    </mat-card-content>
+
+    <div class="my-3"><mat-divider></mat-divider></div>
+
+    <mat-card-content class="p-0">
+        <div class="grid g-col-sm-2 g-col-md-3 g-col-lg-4 gap-3">
+            <div>
+                <span class="opacity-50 d-block">{{ "label.patient.visit_id" | translate }}:
+                </span>
+                <span>
+                    <ng-container>
+                        {{ data()?.visit_code || "-" }}
+                    </ng-container>
+                </span>
+            </div>
+            <div>
+                <span class="opacity-50 d-block">{{ "label.patient.visit_date" | translate }}:
+                </span>
+                <span>
+                    <ng-container>
+                        {{
+                        data()?.visit_date
+                        ? (data()?.visit_date | date : "dd-MM-yyyy")
+                        : "-"
+                        }}
+                    </ng-container>
+                </span>
+            </div>
+            <div>
+                <span class="opacity-50 d-block">{{ "filter.visit_case" | translate }}:
+                </span>
+                <span>
+                    <ng-container>
+                        {{
+                        (data()?.type_visit_cases
+                        | translateObject
+                        : $any(translate.currentLang)) || "-"
+                        }}
+                    </ng-container>
+                </span>
+            </div>
+            <div>
+                <span class="opacity-50 d-block">{{ "label.department" | translate }}:
+                </span>
+                <span>
+                    <ng-container>
+                        {{
+                        (data()?.departments
+                        | translateObject
+                        : $any(translate.currentLang)) || "-"
+                        }}
+                    </ng-container>
+                </span>
+            </div>
+
+            @if(data()?.note) {
+            <div>
+                <span class="opacity-50 d-block">{{ "label.note" | translate }}:
+                </span>
+                <span>{{ data().note }}</span>
+            </div>
+            }
+        </div>
+    </mat-card-content>
+</mat-card>

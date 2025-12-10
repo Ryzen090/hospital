@@ -1,0 +1,52 @@
+<mat-form-field [class]="{'form-field': true, 'mdc-notched-outline-disabled': disabled}" appearance="outline"
+    floatLabel="always">
+    @if (label()) {<mat-label>{{ label() ? (label() | translate) : ''}}</mat-label>}
+
+  @if(!isTextArea()) {
+      @if(isPositiveOnly() && type() === 'number') {
+        <input matInput appNonNegative [type]="type()" [placeholder]="placeholder()" [disabled]="disabled" [value]="value()" (focus)="onFocus()"
+        [errorStateMatcher]="matcher" [required]="required()" (input)="onInput($event)" (blur)="onBlur()"/>
+      } @else {
+        <input matInput [type]="type()" [placeholder]="placeholder()" [disabled]="disabled" [value]="value()" (focus)="onFocus()"
+            [errorStateMatcher]="matcher" [required]="required()" (input)="onInput($event)" (blur)="onBlur()"/>
+
+        }
+
+    } @else {
+        <textarea matInput [placeholder]="placeholder()" [disabled]="disabled" [value]="value()" (focus)="onFocus()" [errorStateMatcher]="matcher"
+            [required]="required()" (input)="onInput($event)" (blur)="onBlur()" [rows]="rows()">
+        </textarea>
+    }
+
+    @if (ngControl?.hasError(errorName())) {
+        <mat-error>{{errorDescription()}}</mat-error>
+    }
+
+    <!-- ICON BUTTON -->
+    @if (prefixIcon() && isButtonIcon()) {
+        <app-icon-button matPrefix [icon]="prefixIcon()" (click)="onClickIconButton()">
+        </app-icon-button>}
+    @else if (suffixIcon() && isButtonIcon()) {
+        <app-icon-button matSuffix [icon]="suffixIcon()" (click)="onClickIconButton()">
+        </app-icon-button>}
+    @else if (prefixSvgIcon() && isButtonIcon()) {
+        <app-icon-button matPrefix [svgIcon]="prefixSvgIcon()" (click)="onClickIconButton()">
+        </app-icon-button>}
+    @else if (sufixSvgIcon() && isButtonIcon()) {
+        <app-icon-button matSuffix [svgIcon]="sufixSvgIcon()" (click)="onClickIconButton()">
+        </app-icon-button>}
+
+    <!-- ICON -->
+    @else if (prefixIcon()) {
+        <mat-icon matPrefix>{{prefixIcon()}}
+        </mat-icon>}
+    @else if (suffixIcon()) {
+        <mat-icon matSuffix>{{suffixIcon()}}
+        </mat-icon>}
+    @else if (prefixSvgIcon()) {
+        <mat-icon matPrefix [svgIcon]="prefixSvgIcon()">
+        </mat-icon>}
+    @else if (sufixSvgIcon()) {
+        <mat-icon matSuffix [svgIcon]="sufixSvgIcon()">
+        </mat-icon>}
+</mat-form-field>

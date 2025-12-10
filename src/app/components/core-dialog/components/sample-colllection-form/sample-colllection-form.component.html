@@ -1,0 +1,35 @@
+<form [formGroup]="form">
+    <mat-dialog-content>
+        <div class="container p-0">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th class="text-start category">Test Category</th>
+                        <th>Test</th>
+                    </tr>
+                </thead>
+                <tbody formArrayName="items">
+                    @for (itemGroup of items.controls; track $index; let i = $index) {
+                    <tr [formGroupName]="i">
+                        <td>{{ data[i]?.name }}</td>
+                        <td formArrayName="laboratory_tests">
+                            @for (testControl of asFormArray(itemGroup.get('laboratory_tests')).controls; track $index; let j = $index) {
+                                <mat-checkbox [formControlName]="j">
+                                    {{ data[i]?.laboratory_tests[j]?.code }}
+                                  {{ data[i]?.laboratory_tests[j]?.name }}
+                                </mat-checkbox>
+                              }
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+        @if(!isView) {
+            <app-button mat-dialog-close svgIcon="save" (click)="onSave()">{{"button.save"|translate}}</app-button>
+        }
+    </mat-dialog-actions>
+</form>

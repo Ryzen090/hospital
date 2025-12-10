@@ -1,0 +1,40 @@
+<ng-container *ngTemplateOutlet="navigation; context: { $implicit: { menuList: menu, isSubMenu: false } }">
+</ng-container>
+<ng-template #navigation let-data>
+    <mat-nav-list class="menu" @subItem [class]="{
+      'main-menu': !data.isSubMenu,
+      'sub-menu': data.isSubMenu && !isMenuIcon,
+      'sub-menu-icon-only': data.isSubMenu && isMenuIcon
+    }">
+
+
+        @for (menu of data.menuList; track menu) {
+            @if (menu.permission !== false) {
+                @if (!menu.children) {
+                    <a mat-list-item routerLinkActive="active" (click)="onClickMenu(menu)" [routerLink]="menu.path">
+                        <mat-icon class="menu-icon" [svgIcon]="menu.icon"></mat-icon>
+                        <span class="menu-title">{{ menu.name | translate }}</span>
+                        @if (menu.path === 'receptionist/nssf-visit' && totalNssf > 0) {
+                            <small class="notification">{{ (totalNssf < 100 ? totalNssf : '99+') }}</small>
+                        }
+                    </a>
+
+                } @else {
+                    <button class="list-item-button" mat-list-item (click)="toggleExpendMenu(menu)">
+                        <span>
+                            <mat-icon class="menu-icon" [svgIcon]="menu.icon"></mat-icon>
+                            <span class="menu-title">{{ menu.name | translate }}</span>
+                        </span>
+                        <mat-icon class="expand-icon" [style]="{'transform': menu.expanded ? 'rotate(90deg)' : ''}">keyboard_arrow_right</mat-icon>
+                    </button>
+                }
+            }
+
+            @if (menu.children && menu.expanded) {
+                <ng-container *ngTemplateOutlet="navigation; context: { $implicit: { menuList: menu.children, isSubMenu: true } }">
+                </ng-container>
+            }
+        }
+
+    </mat-nav-list>
+</ng-template>

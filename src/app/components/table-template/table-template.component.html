@@ -1,0 +1,357 @@
+<!----------------------------------------------------------------------------------------->
+<!-- TABLE STRUCTURE FOR DIALOG -->
+<!----------------------------------------------------------------------------------------->
+@if (setup.dialogTable) {
+    <div class="table-container" [class]="{'show-shadow': setup.showShadow, 'dialog-table': true}">
+        <ng-container *ngTemplateOutlet="tableStructure"></ng-container>
+    </div>
+}
+
+
+<!----------------------------------------------------------------------------------------->
+<!-- TABLE STRUCTURE FOR NORMAL LIST -->
+<!----------------------------------------------------------------------------------------->
+@if(!setup.dialogTable) {
+    <div class="m-table-container" [class.show-shadow]="setup.showShadow">
+        <div class="table-container" appTableSmoothScroll>
+            <ng-container *ngTemplateOutlet="tableStructure"></ng-container>
+        </div>
+    </div>
+}
+
+
+<!----------------------------------------------------------------------------------------->
+<!-- TABLE PAGINATION -->
+<!----------------------------------------------------------------------------------------->
+@if (!isEmpty && setup.showPagination) {
+  <div class="d-flex justify-content-end align-items-center">
+    <div class="excel-container">
+      <mat-paginator
+        [length]="recordPagination.total"
+        [pageIndex]="recordPagination.page - 1"
+        [pageSize]="recordPagination.limit"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="onClickPageChange($event)"
+        showFirstLastButtons>
+        <div class="mat-mdc-paginator-touch-target">
+        </div>
+      </mat-paginator>
+
+
+      @if(setup.multi_excel) {
+
+
+        @if (setup.exportCustomExcel) {
+          <div class="photo-excel">
+            <mat-icon svgIcon="excel_edit" class="excel-icon-button" (click)="onHandleExportCustomExcel()"
+              matTooltip='{{"excel_invalid" | translate }}' [matTooltipPosition]="'below'" matTooltipClass="tooltip-invalid">
+            </mat-icon>
+          </div>
+        }
+
+
+        @if (setup.exportExcel) {
+        <!-- <div class="photo-excel">
+              <mat-icon svgIcon="excel" class="excel-icon-button" (click)="onHandleExportExcel()"
+                matTooltip='{{"excel" | translate }}' [matTooltipPosition]="'below'" matTooltipClass="tooltip-excel">
+              </mat-icon>
+            </div> -->
+        }
+
+      } @else {
+
+      <!-- @if (setup.exportExcel) {
+          <div class="photo-excel">
+            <mat-icon svgIcon="excel" class="excel-icon-button" (click)="onHandleExportExcel()">
+            </mat-icon>
+          </div>
+          }
+
+          @if (setup.exportCustomExcel) {
+          <div class="photo-excel">
+            <mat-icon svgIcon="excel" class="excel-icon-button" (click)="onHandleExportCustomExcel()">
+            </mat-icon>
+          </div>
+          } -->
+      }
+    </div>
+  </div>
+}
+
+
+<!----------------------------------------------------------------------------------------->
+<!-- TABLE STRUCTURE TEMPLATE -->
+<!----------------------------------------------------------------------------------------->
+<ng-template #tableStructure>
+    <table mat-table [dataSource]="recordDataSource">
+
+
+        @if (setup.showOrder && setup.columns.length > 0) {
+            <ng-container matColumnDef="no" sticky>
+                <th mat-header-cell *matHeaderCellDef class="sticky-left">
+                {{ "table.no" | translate }}
+                </th>
+                <td mat-cell *matCellDef="let element; let number = index" class="sticky-left">
+                {{ recordPagination.page * recordPagination.limit + (number + 1) - recordPagination.limit }}
+                </td>
+            </ng-container>
+        }
+
+
+        @for (col of setup.columns; track col.colDef; let first = $first; let last = $last;) {
+            <ng-container
+                [matColumnDef]="col.colDef" [sticky]="(col.sticky) || (first && !setup.showOrder)"
+                [stickyEnd]="(col.stickyEnd) || (last && !setup.showAction)">
+
+
+                <th mat-header-cell *matHeaderCellDef
+                    [class]="col.class"
+                    [class.text-nowrap]="true"
+                    [class.sticky-left]="(col.sticky) || (first && !setup.showOrder)"
+                    [class.sticky-right]="(col.stickyEnd) || (last && !setup.showAction)"
+                    [class.m-chip-center]="col.useBadge"
+                >
+
+
+                @if (isNotString(col.title)) {
+                    @for (ctitle of col.title; track $index) {
+                    {{ctitle | translate}}
+                    }
+
+
+                } @else {
+                    {{col.title + "" | translate}}
+
+
+                }
+
+                </th>
+
+
+                <td mat-cell *matCellDef="let element"
+                    [class]="col.class"
+                    [class.text-nowrap]="true"
+                    [class.sticky-left]="(col.sticky) || (first && !setup.showOrder)"
+                    [class.sticky-right]="(col.stickyEnd) || (last && !setup.showAction)"
+                    [class.m-chip-center]="col.useBadge"
+                >
+
+                    <span [class]="{'sub-value': col.subValue}">
+                        <ng-container *ngTemplateOutlet="tableData; context: { col, element, value: col.value }"></ng-container>
+
+                        @if (col.subValue) {
+                            <ng-container *ngTemplateOutlet="tableData; context: { col: col.subValue, element, value: col.subValue.value}"></ng-container>
+                        }
+                    </span>
+
+                </td>
+            </ng-container>
+        }
+
+
+        @if (setup.showAction && setup.columns.length > 0) {
+            <ng-container matColumnDef="action" stickyEnd>
+                <th mat-header-cell *matHeaderCellDef class="action-col text-right sticky-right">{{ "table.action" | translate }}</th>
+                <td mat-cell *matCellDef="let element" class="action-col sticky-right">
+                    <div class="table-action-btns">
+
+                        @if (setup.actionHandlers.show_toggle_btn_if?.(element)) {
+                            <mat-slide-toggle [checked]="setup.actionHandlers.check_toggle_btn_if?.(element)"
+                                (change)="onToggleActive(element, $event)">
+                            </mat-slide-toggle>
+                        }
+
+
+                        @if (setup.actionHandlers.show_view_btn_if?.(element)) {
+                            <app-icon-button (click)="onClickView(element)" svgIcon="view"></app-icon-button>
+                        }
+
+
+                        @if (setup.actionHandlers.show_edit_btn_if?.(element)) {
+                            <app-icon-button (click)="onClickEdit(element)" svgIcon="table-edit"></app-icon-button>
+                        }
+
+
+                        @if (setup.actionHandlers.show_delete_btn_if?.(element)) {
+                            <app-icon-button (click)="onClickRemove(element)" svgIcon="delete"></app-icon-button>
+                        }
+
+
+                        @if (setup.actionHandlers.show_accept_btn_if?.(element)) {
+                            <app-icon-button (click)="onClickAccept(element)" icon="check"></app-icon-button>
+                        }
+
+
+                        @if (setup.actionHandlers.show_deselect_btn_if?.(element) && element.is_selected) {
+                            <app-icon-button (click)="onDeselectElement(element)" icon="remove"></app-icon-button>
+                        }
+
+
+                        @if (setup.actionHandlers.show_select_btn_if?.(element) && !element.is_selected) {
+                            <app-icon-button (click)="onSelectElement(element)" icon="add"></app-icon-button>
+                        }
+
+
+                        @if (setup.actionHandlers.show_choose_btn_if?.(element)) {
+                            <app-icon-button (click)="onChooseElement(element)" svgIcon="choose"></app-icon-button>
+                        }
+
+                        @if (setup.actionHandlers.show_print_btn_if?.(element)) {
+                            <app-icon-button (click)="onPrintElement(element)" icon="print"></app-icon-button>
+                        }
+
+                        @if (setup.actionHandlers.show_more_btn_if?.(element)) {
+                            <app-icon-button svgIcon="more" [matMenuTriggerFor]="menu"></app-icon-button>
+                            <mat-menu #menu="matMenu">
+                                @if (setup.actionHandlers.show_more_btn_if?.(element) && setup.actionHandlers.show_menu_view_if?.(element)) {
+                                    <button mat-menu-item (click)="onMenuView(element)">
+                                        <mat-icon svgIcon="view"></mat-icon>
+                                        {{ "table.view" | translate }}
+                                    </button>
+                                }
+
+                                @if (setup.actionHandlers.show_more_btn_if?.(element) && setup.actionHandlers.show_menu_edit_if?.(element)) {
+                                    <button mat-menu-item (click)="onMenuEdit(element)">
+                                        <mat-icon svgIcon="table-edit"></mat-icon>
+                                        {{ "button.edit" | translate }}
+                                    </button>
+                                }
+
+                                @if (setup.actionHandlers.show_more_btn_if?.(element) && setup.actionHandlers.show_menu_delete_if?.(element)) {
+                                    <button mat-menu-item (click)="onMenuDelete(element)">
+                                        <mat-icon svgIcon="delete"></mat-icon>
+                                        {{ "button.delete" | translate }}
+                                    </button>
+                                }
+
+                            </mat-menu>
+                        }
+
+                    </div>
+                </td>
+            </ng-container>
+        }
+
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: setup.dialogTable"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    @if(isEmpty) {
+        <app-empty-list [size]="emptyListSize" [isEmpty]="true"></app-empty-list>
+    }
+</ng-template>
+
+
+<!----------------------------------------------------------------------------------------->
+<!-- TABLE DATA TEMPLATE -->
+<!----------------------------------------------------------------------------------------->
+<ng-template #tableData let-col="col" let-element="element" let-value="value">
+    <span>
+        @if (col.customTemplate && col.colDef === 'status') {
+            @if((element | getPropValue: value) !== false) {
+                <mat-slide-toggle
+                [disabled]="col.disabled"
+                [checked]="element.is_active"
+                (mousedown)="onUpdateStatus(element)">
+            </mat-slide-toggle>
+            } @else {-}
+        }
+        @else if (![undefined, null, ""].includes((element | getPropValue: value))) {
+
+            @if (col.useDatePipe) {
+                {{ element | getPropValue: value | localizePipe: col?.datePipeFormat || 'DD-MMM-yyyy'}}
+
+
+            } @else if (col.useTimePipe) {
+                {{ element | getPropValue: value | timePipe }}
+
+
+            } @else if (col.useNumberFormat) {
+                @if(col?.numberFormatSuffix) {
+                    {{ element | getPropValue: value | formatNumber }} {{ col?.numberFormatSuffix | translate }}
+                }@else if(col?.numberFormatPrefix){
+                    {{ col?.numberFormatPrefix | translate }}{{ element | getPropValue: value | formatNumber }}
+                } @else {
+                    {{ element | getPropValue: value | formatNumber }}
+                }
+
+            } @else if (col.useGender) {
+                {{ 'gender.' + (element | getPropValue: value) | translate }}
+
+            } @else if (col.useBadge) {
+                @if ((element | getPropValue: value) | isArrayElement) {
+                    @for (item of element | getPropValue: value; track $index) {
+                        <app-chip [value]="item?.status" [prefixWord]="col?.badgePrefix">
+                            {{item | translate}}
+                        </app-chip>
+                    }
+
+
+                    @if ((element | getPropValue: value).length == 0) {
+                        <ng-container *ngTemplateOutlet="emptyValue; context: { col, element }"></ng-container>
+                    }
+
+
+                } @else {
+                    <app-chip [value]="element?.status" [prefixWord]="col?.badgePrefix">
+                        {{element | getPropValue: value | translate}}
+                    </app-chip>
+
+                }
+
+            }@else if(col.useStatus){
+                @if (col.colDef === 'status') {
+                    @if (element.status == 0 ) {
+                        <span
+                            style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;"
+                            [ngStyle]="{ 'background-color': '#777777' }"
+                        ></span>
+                        {{ element?.status == 0 ? ('status_key.draft' | translate) : ('status_key.active' | translate) }}
+                    } @else {
+                        <span
+                            style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;"
+                            [ngStyle]="{ 'background-color': element?.status == 1 ? '#17ad14' : '#E93D40' }"
+                        ></span>
+                        {{ element?.status == 1 ? ('status_key.active' | translate) : ('status_key.inactive' | translate) }}
+                    }
+
+                } @else {
+                    <span
+                        style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;"
+                        [ngStyle]="{ 'background-color': element?.status == 1 ? '#17ad14' : '#E93D40' }"
+                    ></span>
+                    {{ element?.status == 1 ? ('status_key.active' | translate) : ('status_key.inactive' | translate) }}
+
+                }
+            }
+             @else if (col.useBarcode) {
+                <div class="barcode">
+                    <mat-icon svgIcon="barcode"></mat-icon>
+                    {{element | getPropValue: value | translate}}
+                </div>
+            } @else {
+                {{ element | getPropValue: value }}
+
+
+            }
+
+
+        } @else {
+          <ng-container *ngTemplateOutlet="emptyValue; context: { col, element }"></ng-container>
+
+        }
+    </span>
+</ng-template>
+
+
+<!----------------------------------------------------------------------------------------->
+<!-- EMPTY VALUE TEMPLATE -->
+<!----------------------------------------------------------------------------------------->
+<ng-template #emptyValue let-col="col">
+    @if (col.useNumberFormat) {
+        <ng-container>0</ng-container>
+    } @else {
+        <ng-container>-</ng-container>
+    }
+</ng-template>

@@ -1,0 +1,39 @@
+<!-- file-upload.component.html -->
+<div
+    class="upload-dropper form-group"
+    draggable="true"
+    (drop)="onDropFile($event)"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    [class.drag-over]="isDragOver"
+>
+    <div class="photo-excel">
+        <img src="/icons/upload.svg" alt="Upload icon" />
+    </div>
+    <div class="upload-picker">
+        <input
+            id="file"
+            type="file"
+            hidden
+            #fileInput
+            (change)="onUploadFile($event)"
+            accept=".csv, .xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+        />
+
+        <div class="description">
+            @if (fileInfo) {
+                <span>{{ fileInfo.name }}</span>
+                <span class="file-size">{{ getFileSize(fileInfo.size) }}</span>
+            } @else {
+                <div class="d-flex gap-1">
+                    <span>Click</span>
+                    <div class="underline">
+                        <a (click)="triggerFileInput()">Browse</a>
+                    </div>
+                    <span>or drag and drop</span>
+                </div>
+                <span class="file-size">Max file size: 2MB</span>
+            }
+        </div>
+    </div>
+</div>

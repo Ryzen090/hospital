@@ -1,0 +1,220 @@
+@use "theme" as *;
+@use "variables" as *;
+@use "custom-mdc" as *;
+@use "cropperjs/src/css/cropper" as *;
+
+@forward 'components';
+@forward 'themes';
+@forward 'pages';
+@forward 'mixins';
+
+.scrollbar-track {
+    opacity: 0.7 !important;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+.scrollbar-track:hover {
+    opacity: 1 !important;
+}
+
+.container {
+    width: 100%;
+    max-width: none;
+    display: block;
+    padding: 20px 30px;
+    box-sizing: border-box !important;
+    box-shadow: unset !important;
+    max-width: unset !important;
+
+    @media only screen and (max-width: 800px) {
+        padding: 16px;
+    }
+
+    .m-container {
+        border-radius: 10px;
+        padding: 15px 20px;
+        background-color: inherit;
+    }
+
+    .bg-normal {
+        background-color: #FFFFFF;
+    }
+
+    .no-bg {
+        background-color: none !important;
+    }
+
+    .bg-dialog-action {
+        background-color: #0000000F;
+    }
+
+    .title {
+        color: $rejected;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 19.36px;
+        padding-bottom: 3px;
+    }
+
+    .btn-container {
+        position: absolute;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        right: 35px;
+    }
+}
+
+.grid-data {
+    display: flex;
+    padding-top: 0.6rem;
+    padding-bottom: 3px;
+
+    .label {
+        min-width: 140px;
+        padding-right: 16px;
+        white-space: nowrap;
+        color: #72777A !important;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 15px;
+    }
+
+    .value {
+        color: #090A0A !important;
+        flex: 1;
+        line-height: 15px;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    &.md {
+        .label {
+            min-width: 96px;
+        }
+    }
+
+    &.xl {
+        .label {
+            min-width: 184px;
+        }
+    }
+}
+
+.section-toolbar {
+    padding: 10px 35px;
+    box-shadow: unset !important;
+    max-width: unset !important;
+    background-color: #FFFFFF;
+    border: 1px solid #0000000D;
+    height: 68px;
+
+    .section-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+
+        .title-section {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0;
+
+            .title {
+                color: #090A0A !important;
+                font-weight: 700;
+                font-size: 18px;
+                line-height: 18px;
+
+                h2 {
+                    margin: 0 !important;
+                }
+            }
+
+            .subtitle {
+                color: #8E8E93;
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 18px;
+                padding-top: 13px;
+
+                p {
+                    margin: 0 !important;
+                }
+            }
+        }
+    }
+}
+
+.d-flex-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+}
+
+.d-flex-column {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+.table-action-btns {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close_opt {
+    color: $admission !important;
+    mat-icon {
+        color: $admission !important;
+    }
+}
+
+.enable_opt {
+    color: $complete !important;
+    mat-icon {
+        color: $complete !important;
+    }
+}
+
+.error-messages {
+    position: relative;
+    top: -15px;
+    padding-top: 0px !important;
+    margin-top: 0px !important;
+    color: red;
+    font-size: 0.875rem;
+}
+
+.detail-content {
+    width: 100%;
+    padding: 5px 15px;
+
+    .detail {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 15px;
+
+        .label {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 100%;
+            color: #72777A;
+        }
+
+        .value {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 100%;
+            color: #090A0A;
+        }
+    }
+}

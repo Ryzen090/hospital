@@ -1,0 +1,47 @@
+<mat-dialog-content>
+    <form [formGroup]="form">
+        <div>
+            <div>
+                <app-select
+                    [label]="'filter.department_type'|translate"
+                    formControlName="type_departments"
+                    (selectChange)="onSelectDepartmentType($event)"
+                >
+                    @for (data of typeDepartment; track $index) {
+                    <mat-option [value]="data._id">
+                        {{
+                            data | translateObject : $any(translate.currentLang)
+                        }}
+                    </mat-option>
+                    }
+                </app-select>
+            </div>
+
+            @if(form.get('departments')?.enabled) {
+            <div>
+                <app-select
+                    [label]="'label.department'|translate"
+                    formControlName="departments"
+                >
+                    @if(departments$ | async; as service) { @for (data of
+                    service.list; track $index) {
+                    <mat-option [value]="data._id">
+                        {{
+                            data | translateObject : $any(translate.currentLang)
+                        }}
+                    </mat-option>
+                    } }
+                </app-select>
+            </div>
+            }
+
+            <div>
+                <app-input label="label.note" formControlName="note"></app-input>
+            </div>
+        </div>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <app-button svgIcon="send" (click)="onSubmit()">{{"button.confirm"|translate}}</app-button>
+</mat-dialog-actions>

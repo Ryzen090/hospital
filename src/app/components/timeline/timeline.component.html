@@ -1,0 +1,27 @@
+<div class="container p-0">
+    <div class="m-container bg-normal p-0">
+        @if (timelineEvents.length === 0) {
+            <app-empty-list></app-empty-list>
+        }
+        <div class="timeline">
+            <div class="title">
+                {{section_title() | translate}}
+            </div>
+            <ul>
+                @for (item of timelineEvents; track $index) {
+                    <li [class]="item?._id == active_timeline?._id ? 'active' : ''">
+                        <p class="time">{{ item.createdAt | localizePipe }} {{item.createdAt | timePipe}} | <span>{{item?.departments | translateObject }}</span></p>
+                        <div class="dot"></div>
+                        <div class="event">
+                            <p class="title">{{ item?.type_timelines | translateObject }}</p>
+                            <small>{{"label.by"|translate}} <span class="divide_by">:</span> <span class="create_by">{{ item?.create_by?.last_name + ' ' + item?.create_by?.first_name }}</span></small>
+                            @if (item?.note) {
+                                <small>Note <span class="divide">:</span>  <span class="create_by">{{ item.note }}</span></small>
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

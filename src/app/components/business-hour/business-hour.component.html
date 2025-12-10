@@ -1,0 +1,102 @@
+<mat-card>
+    <mat-card-content class="p-0 mt-3 table-form-custom">
+        <div class="table-container mat-table-custom" appTableSmoothScroll>
+            <table
+                mat-table
+                [dataSource]="filteredBusinessHour"
+                class="bg-transparent mat-form-hide-subscript"
+            >
+                <!-- Day Column -->
+                <ng-container matColumnDef="Day">
+                    <th mat-header-cell *matHeaderCellDef>
+                        {{ "table.day" | translate }}
+                    </th>
+                    <td
+                        mat-cell
+                        class="table-data"
+                        *matCellDef="let element; let i = index"
+                    >
+                        @if(!display){
+                        <mat-slide-toggle
+                            color="primary"
+                            [checked]="element.status === 1"
+                            (change)="onToggleStatus(i, $event.checked)"
+                        >
+                        </mat-slide-toggle>
+
+                        }
+
+                        {{
+                            translate.currentLang === "km"
+                                ? element.name
+                                : element.name_en
+                        }}
+                    </td>
+                </ng-container>
+
+                <!-- Start Time Column -->
+                <ng-container matColumnDef="Start Time">
+                    <th mat-header-cell *matHeaderCellDef>
+                        {{ "label.start_time" | translate }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index">
+                        <div class="col-md-8 col-sm-12">
+                            @if(display){
+                            <span>
+                                {{ formatTime(element.start_time) }}
+                            </span>
+
+                            } @else {
+                            <app-select
+                                [(ngModel)]="element.start_time"
+                                (selectChange)="onStartTimeChange(i, $event)"
+                            >
+                                @for (time of startTimes; track time) {
+                                <mat-option [value]="time.value">
+                                    {{ time.viewValue }}
+                                </mat-option>
+                                }
+                            </app-select>
+                            }
+                        </div>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="End Time">
+                    <th mat-header-cell *matHeaderCellDef>
+                        {{ "label.end_time" | translate }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index">
+                        <div class="col-md-8 col-sm-12">
+                            @if(display){
+                            <span>
+                                {{ formatTime(element.end_time) }}
+                            </span>
+                            } @else {
+                            <app-select
+                                [(ngModel)]="element.end_time"
+                                (selectChange)="onEndTimeChange(i, $event)"
+                            >
+                                @for (time of endTimes; track time) {
+                                <mat-option [value]="time.value">
+                                    {{ time.viewValue }}
+                                </mat-option>
+                                }
+                            </app-select>
+                            }
+                        </div>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr
+                    mat-row
+                    *matRowDef="let row; columns: displayedColumns"
+                ></tr>
+            </table>
+            @if(filteredBusinessHour.length === 0) {
+            <app-empty-list> </app-empty-list>
+            }
+        </div>
+    </mat-card-content>
+</mat-card>

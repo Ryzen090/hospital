@@ -1,0 +1,130 @@
+@use "../../../styles/variables.scss" as *;
+
+.card-container {
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 20px;
+    height: 120px;
+    background-color: #FFFFFF;
+    border: 1px solid #0000000D;
+    cursor: pointer;
+
+    .card-info {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        text-align: center;
+        gap: 30px;
+        // padding-left: 25px;
+        // padding-right: 25px;
+        padding-bottom: 25px;
+        height: 100%;
+
+        .index {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            min-width: 140px;
+            padding-top: 20px;
+            max-width: 240px;
+            margin-right: 20px;
+
+            .index-border {
+                border-right: 1px solid #0000001A;
+                height: 80px;
+            }
+
+            h1 {
+                font-size: 34px;
+                font-weight: bolder;
+                color: red;
+                line-height: 24px;
+            }
+        }
+
+        .main-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+
+            .top-info {
+                height: 30px;
+                border-bottom: 1px solid #0000001A;
+                width: 100%;
+
+                .pateint-info {
+                    width: 100%;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    span {
+                        font-weight: bold;
+                        font-size: 16px;
+                        line-height: 24px;
+                    }
+
+                    p {
+                        font-size: 12px;
+                        font-weight: normal;
+                        line-height: 24px;
+                        margin-top: 0;
+                        margin-bottom: 0;
+                    }
+                }
+            }
+
+            .bottom-info {
+                padding-left: 0px;
+                height: 40px;
+                width: 100%;
+
+                .detail {
+                    display: flex;
+                    align-items: center;
+                    justify-content: baseline;
+                    text-align: start;
+                }
+            }
+        }
+    }
+}
+
+.card-container:hover {
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+@media only screen and (min-width: 768px) {
+    .card-container {
+        .card-info {
+            .pateint-info {
+                min-width: 200px;
+            }
+        }
+    }
+}
+
+@media only screen and (min-width: 1280px) {
+    .card-container {
+        .card-info {
+            .pateint-info {
+                min-width: 700px;
+            }
+        }
+    }
+}
+
+@media only screen and (min-width: 1000px) {
+    .card-container {
+        .card-info {
+            .pateint-info {
+                min-width: 645px;
+            }
+        }
+    }
+}

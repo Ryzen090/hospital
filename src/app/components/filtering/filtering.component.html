@@ -1,0 +1,84 @@
+<div class="filtering d-flex gap-3 align-items-center flex-wrap">
+    @if(hasInputSearchSig()) {
+    <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>{{"button.search"|translate}}</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input
+            matInput
+            type="text"
+            [value]="searchValue"
+            (input)="onInputSearch($event)"
+        />
+
+        @if(searchValue) {
+        <button
+            type="button"
+            mat-icon-button
+            matSuffix
+            (click)="onClearSearch()"
+            color="base"
+        >
+            <mat-icon>close</mat-icon>
+        </button>
+        }
+    </mat-form-field>
+    }
+
+    <!-- new filter from parent -->
+    <ng-content select="[filter]"></ng-content>
+
+    <!-- filter data -->
+    @if (serviceSig() | async; as filter) {
+    <!-- rendering filter  -->
+    @for (item of filter | filteringDataPipe:
+    enableSearchFilterKeySig(); track item.label) {
+    <mat-form-field
+        appearance="outline"
+        floatLabel="always"
+        class="mat-select"
+        [class.empty]="item.data.length < 1"
+    >
+        <mat-label>{{ "filter." + item.label | translate }}</mat-label>
+        <mat-select
+            appMatSelectSearch
+            [hasSearch]="item.hasSearch"
+            hideSingleSelectionIndicator
+            class="select"
+            [value]="item.selected?._id ?? -1"
+        >
+            <div class="select-overlay-container-none-search">
+                <div class="select-options" containerSmoothScroll>
+                    <!-- base option -->
+                    @if(item.data.length > 0) {
+                    <mat-option
+                        [value]="-1"
+                        (click)="onSelectOption(item, null)"
+                    >
+                        {{
+                            baseOptionData
+                                | translateObject : $any(translate.currentLang)
+                        }}
+                    </mat-option>
+                    }
+
+                    <!-- rendered options -->
+                    @for (option of item.data; track option._id) {
+                    <mat-option
+                        [value]="option._id"
+                        (click)="onSelectOption(item, option)"
+                    >
+                        {{ option | translateObject : $any(translate.currentLang) }}
+                    </mat-option>
+                    }
+                </div>
+            </div>
+        </mat-select>
+        <mat-icon matSuffix>keyboard_arrow_down</mat-icon>
+    </mat-form-field>
+    } @empty {} }
+
+    <!-- action from parent -->
+    <div class="d-flex align-items-center justify-content-sm-end gap-3 flex-fill flex-wrap">
+        <ng-content select="[button]"></ng-content>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+@use "../../../../../styles/variables.scss" as *;
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    top: 100px;
+
+    h1 {
+        color: #090A0A !important;
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 18px;
+    }
+
+    .category-container {
+        .icon {
+            width: 35px !important;
+            height: 35px !important;
+        }
+
+        margin-top: 50px;
+        width: calc(100% - 118px);
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        column-gap: 5px;
+        row-gap: 18px;
+    }
+}
+
+.cate-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 250px;
+    height: 98px;
+    border-radius: 8px;
+    background-color: white;
+    padding: 20px;
+    justify-content: space-between;
+    border: 1px solid #0000000F;
+    // box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    cursor: pointer;
+    .data {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        height: 100%;
+        margin-top: 7px;
+        p {
+            margin: 0;
+            line-height: 20px;
+            font-size: 16px;
+            color: rgb(163, 163, 163);
+            &.value {
+                color: rgb(15, 76, 93);
+                font-size: 16px;
+                font-weight: 500;
+            }
+        }
+    }
+}

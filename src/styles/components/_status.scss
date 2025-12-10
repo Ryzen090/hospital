@@ -1,0 +1,47 @@
+.status {
+    display: inline-flex;
+    align-items: center;
+
+    &::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      min-width: 12px;
+      min-height: 12px;
+      border-radius: 50px;
+      margin-right: 8px;
+    }
+
+    &.active {
+    //   color: #0DC269;
+
+      &::before {
+        background-color: #0DC269;
+      }
+    }
+
+    &.pending {
+    //   color: #FFB323;
+
+      &::before {
+        background-color: #FFB323;
+      }
+    }
+
+    &.inactive {
+    //   color: #FF5247;
+
+      &::before {
+        background-color: #FF5247;
+      }
+    }
+
+    &.empty,
+    &.none {
+    //   color: #000;
+
+      &::before {
+        background-color: #b4b4b4;
+      }
+    }
+  }

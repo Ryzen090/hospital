@@ -1,0 +1,30 @@
+<div class="container">
+    <div class="container-header">
+        <h1>{{'label.quick_access' | translate}}</h1>
+    </div>
+    <div class="category-container">
+        @for (menu of navMenus; track $index) {
+            <ng-container
+                [ngTemplateOutlet]="card"
+                [ngTemplateOutletContext]="{
+                    value: menu.name | translate,
+                    icon: menu.icon,
+                    menu: menu
+                }">
+            </ng-container>
+        }
+    </div>
+</div>
+
+<ng-template #card let-value="value" let-icon="icon" let-menu="menu">
+    <div class="cate-card" (click)="onMenuClick(menu)">
+        <div class="icon">
+            <mat-icon class="icon" [svgIcon]="icon"></mat-icon>
+        </div>
+        <div class="data">
+            <p class="value">
+                {{ value | translate }}
+            </p>
+        </div>
+    </div>
+</ng-template>

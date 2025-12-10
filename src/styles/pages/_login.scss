@@ -1,0 +1,89 @@
+@use "../variables.scss" as var;
+@use "@angular/material" as mat;
+
+.login-wrapper {
+    height: 100dvh;
+    container-type: inline-size;
+
+    mat-form-field {
+        @include mat.form-field-density(-5);
+        @include mat.form-field-overrides(
+            (
+                outlined-outline-color: #e3e5e5,
+                outlined-hover-outline-color: #e3e5e5,
+                outlined-container-shape: 5px,
+            )
+        );
+    }
+
+    .colored {
+        color: var.$color-red;
+    }
+
+    .login {
+        &__background {
+            width: 100%;
+            max-width: 50em;
+            height: inherit;
+            position: relative;
+
+            .image-wrapper {
+                display: grid;
+                place-items: center;
+                height: 100%;
+
+                img {
+                    object-fit: cover;
+                }
+            }
+        }
+
+        &__form {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            min-height: 100dvh;
+            overflow-y: auto;
+
+            .form-wrapper {
+                width: 100%;
+                max-width: 380px;
+
+                .title {
+                    font-family: var.$josefin-font-family;
+                    font-size: 18px;
+                }
+
+                mat-spinner {
+                    @include mat.progress-spinner-overrides(
+                        (
+                            active-indicator-color: #fff,
+                        )
+                    );
+                }
+            }
+        }
+
+        @media screen and (855px > width > 769px) {
+            &__form {
+                min-width: 438px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            &__background {
+                position: absolute;
+                z-index: 0;
+                overflow-y: hidden;
+            }
+
+            &__form {
+                .form-wrapper {
+                    background-color: #fff;
+                    border-radius: 10px;
+                    padding: 1em;
+                }
+            }
+        }
+    }
+}

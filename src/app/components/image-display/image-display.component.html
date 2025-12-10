@@ -1,0 +1,13 @@
+<!-- <mat-dialog-content> -->
+    <div class="image-container" [ngStyle]="{'background-color': isLoading ? 'rgba(0,0,0,0.2)': ''}">
+        @if (previewUrl) {
+        <img [src]="previewUrl" class="img-content">
+        } @else {
+        <img [src]="data?.file_id | staticFile : 'l'" class="img-content object-fit-cover"
+            [ngStyle]="{visibility:isLoading?'hidden':''}" (load)="hideLoader()" (error)="hideLoader()" />
+        }
+
+    </div>
+<!-- </mat-dialog-content> -->
+
+<mat-dialog-actions></mat-dialog-actions>

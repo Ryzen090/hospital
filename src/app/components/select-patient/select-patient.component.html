@@ -1,0 +1,30 @@
+@if(data) {
+<div class="row">
+    @if (showInput) {
+    <ng-container *ngTemplateOutlet="input"></ng-container>
+    }
+
+    <div class="col-md-12 col-sm-12">
+        <app-patient-detail-card [data]="data"></app-patient-detail-card>
+    </div>
+</div>
+}@else {
+<div class="row">
+    <ng-container *ngTemplateOutlet="input"></ng-container>
+</div>
+}
+
+<ng-template #input>
+    <div class="col-md-10 col-sm-12">
+        <app-select-filter [formControl]="searchControl" [url]="routeList" [label]="'Visit No'"
+            viewValue="patient_profiles" (selectionChange)="onSelectChange($event)">
+        </app-select-filter>
+    </div>
+    <div class="col-md-2 col-sm-12 mt-1">
+        @if(data) {
+        <app-button icon="restart_alt" class="export" (click)="onReset()">Reset</app-button>
+        } @else {
+        <app-button icon="search" (click)="onOpenPatientDialog()" >{{"button.choose"|translate}}</app-button>
+        }
+    </div>
+</ng-template>

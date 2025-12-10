@@ -1,0 +1,9 @@
+@if (label() !== undefined) {
+  <mat-label [class.required]="isRequired()">
+    {{ label() }}
+  </mat-label>
+}
+<ng-content></ng-content>
+<app-field-error [control]="control()" [errorPatternMsg]="errorPatternMsg()">
+  <mat-hint>{{ hint() }}</mat-hint>
+</app-field-error>

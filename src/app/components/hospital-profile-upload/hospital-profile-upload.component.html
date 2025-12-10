@@ -1,0 +1,47 @@
+<div class="wrapper">
+    <div class="relative">
+        @if (previewUrl) {
+        <img [src]="previewUrl" alt="Profile Image" />
+
+        } @else { @if(isVendor){
+        <div class="default-image">
+            <!-- <mat-icon svgIcon="default-upload-profile"></mat-icon> -->
+            <div mat-card-avatar class="default-logo"></div>
+        </div>
+        }@else {
+        <div class="default-image">
+            <!-- <mat-icon svgIcon="default-upload-profile"></mat-icon> -->
+            <div mat-card-avatar class="header-image"></div>
+        </div>
+        } }
+    </div>
+
+    @if(isShowDescription){
+    <div class="description">
+        @if(isVendor){
+        <p>Vendor Logo</p>
+
+        }@else {
+        <p>Hospital Logo</p>
+
+        }
+        <p>Maximum Size: 4MB</p>
+    </div>
+    } @if(isUpload){
+    <div class="actions">
+        <app-button
+            (click)="fileInput.click(); fileInput.value = ''"
+            svgIcon="vector"
+            >{{ "button.upload" | translate }}</app-button
+        >
+    </div>
+    }
+</div>
+
+<input
+    type="file"
+    #fileInput
+    accept="image/*"
+    hidden
+    (change)="onFileChange($event)"
+/>

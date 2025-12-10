@@ -1,0 +1,60 @@
+<div class="container">
+    <div class="m-container">
+        <div class="row" [formGroup]="formGroup">
+            <div class="col-md-12 col-sm-12">
+                <app-select label="label.medicine" formControlName="medicine">
+                    @for (item of immunization_types; track $index) {
+                    <mat-option [value]="item.code">
+                        {{item.name | translate}}
+                    </mat-option>
+                    }
+                </app-select>
+            </div>
+
+            <div class="col-md-3 col-sm-12">
+                <app-select label="label.frequency" formControlName="frequency">
+                    @for (item of immunization_types; track $index) {
+                    <mat-option [value]="item.code">
+                        {{item.name | translate}}
+                    </mat-option>
+                    }
+                </app-select>
+            </div>
+
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.duration_day" formControlName="duration"></app-input>
+            </div>
+
+            <div class="col-md-3 col-sm-12">
+                <app-select label="Instructions" formControlName="insruction">
+                    @for (item of immunization_types; track $index) {
+                    <mat-option [value]="item.code">
+                        {{item.name | translate}}
+                    </mat-option>
+                    }
+                </app-select>
+            </div>
+
+            <div class="col-md-3 col-sm-12">
+                <app-select label="Route of Adminstration" formControlName="route_admin">
+                    @for (item of immunization_types; track $index) {
+                    <mat-option [value]="item.code">
+                        {{item.name | translate}}
+                    </mat-option>
+                    }
+                </app-select>
+            </div>
+
+            <app-input [isTextArea]="true" label="Special Instruction" formControlName="special_instruction"></app-input>
+
+        </div>
+    </div>
+    @if (data?.isCreate) {
+    <div class="row">
+        <div class="col-md-12 col-sm-12 d-flex-row gap-2 justify-content-end">
+            <app-button class="outline" svgIcon="save" (click)="onSaveAndNew()">{{"button.save_and_new"|translate}}</app-button>
+            <app-button svgIcon="save" (click)="onSaveAndClose()">{{"button.save_and_close"|translate}}</app-button>
+        </div>
+    </div>
+    }
+</div>

@@ -1,0 +1,55 @@
+@use "../../../styles/variables.scss" as *;
+
+.td-formgroup {
+    padding-block: 1em;
+}
+
+:host {
+    width: 100%;
+}
+
+.table-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    &.dialog-table {
+        height: calc(60vh - 100px);
+        max-height: fit-content;
+        overflow: auto;
+        padding: 0px;
+    }
+
+    table {
+        tr {
+            th {
+                border-bottom-style: dashed !important;
+            }
+
+            &:not(:last-child) {
+                td {
+                    border-bottom-style: dashed !important;
+                }
+            }
+
+        }
+    }
+}
+
+.m-table-container {
+    padding: 10px;
+    border-radius: 12px;
+    background-color: white;
+
+    table {
+        margin-bottom: 14px;
+    }
+}
+
+.show-shadow {
+    box-shadow: $primary-box-shadow;
+}
+
+.action-col {
+    width: 100px !important;
+    text-align: center;
+}

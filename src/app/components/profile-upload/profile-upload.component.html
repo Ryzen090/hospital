@@ -1,0 +1,35 @@
+<div class="wrapper">
+    <div class="relative">
+        @if (previewUrl) {
+            <app-icon-button icon="clear" class="closed size-sm remove-profile-btn" (click)="onRemove()"></app-icon-button>
+        }
+
+        <div class="image-wrapper">
+            @if (previewUrl) {
+                <img [src]="previewUrl" alt="Profile Image">
+
+            } @else {
+                <div class="default-image">
+                    <mat-icon svgIcon="default-upload-profile">person</mat-icon>
+                </div>
+
+            }
+        </div>
+    </div>
+
+    <div class="description">
+        <p>Patient Profile</p>
+        <p>Maximum Size: 4MB</p>
+    </div>
+
+    @if (!disabled) {
+        <div class="actions">
+            <app-button (click)="fileInput.click(); fileInput.value = ''" svgIcon="vector">{{ previewUrl ? ('button.change' | translate) : ('button.upload' | translate) }}</app-button>
+            <app-button (click)="openCameraDialog()" svgIcon="capture" class="ml-2">{{'button.capture' | translate}}</app-button>
+        </div>
+    }
+</div>
+
+
+<input type="file" #fileInput accept="image/*" hidden (change)="onFileChange($event)">
+

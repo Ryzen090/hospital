@@ -1,0 +1,71 @@
+$logo-size: 84px;
+
+.wrapper {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    .relative {
+        width: $logo-size;
+        height: $logo-size;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            width: 100%;
+        }
+
+        .default-image {
+            mat-icon {
+                width: $logo-size;
+                height: $logo-size;
+            }
+        }
+        .header-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 10%;
+            background-image: url(/images/default_profile.png);
+            background-size: cover;
+            padding: 0;
+        }
+        .default-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 10%;
+            background-image: url(/images/defaultlogo.png);
+            background-size: cover;
+            padding: 0;
+        }
+    }
+
+    .description {
+        p {
+            margin: 0;
+
+            &:nth-child(1) {
+                font-size: 16px;
+                color: #181d18;
+                font-weight: 500;
+            }
+
+            &:nth-child(2) {
+                font-size: 14px;
+                color: #181d1880;
+                font-weight: 400;
+            }
+        }
+    }
+
+    .actions {
+        display: flex;
+        app-button {
+            &:last-child {
+                margin-left: 1rem;
+            }
+        }
+    }
+}

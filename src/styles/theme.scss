@@ -1,0 +1,285 @@
+@use "@angular/material" as mat;
+@use "./color-palettes.scss" as my-theme;
+@use "./variables.scss" as *;
+
+@font-face {
+  font-family: "KhmerOSBattambang";
+  src: url("/fonts/KhmerOSBattambang.ttf");
+}
+
+@font-face {
+  font-family: "InterRegular";
+  src: url("/fonts/InterRegular.ttf");
+}
+
+@font-face {
+  font-family: "JosefinSansRegular", ;
+  src: url("/fonts/JosefinSansRegular.ttf");
+}
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: my-theme.$primary-palette,
+      tertiary: my-theme.$tertiary-palette,
+    ),
+    typography: (
+      plain-family: $inter-font-family,
+      brand-family: $josefin-font-family,
+      bold-weight: 900,
+      medium-weight: 500,
+      regular-weight: 300,
+    ),
+    density: 0,
+  ));
+}
+
+body {
+  font-family: $primary-font-family;
+}
+
+/* MAT ICON BUTTON */
+/* -------------------------------------------------------- */
+@include mat.button-overrides((
+    filled-container-shape: 10px,
+));
+
+
+/* MAT ICON BUTTON */
+/* -------------------------------------------------------- */
+@include mat.icon-button-overrides((
+  icon-color: $primary-color,
+  icon-size: 22px,
+  ripple-color: rgba(221, 219, 219, 0.205),
+  state-layer-color: white
+));
+
+
+/* MAT FORM FIELD */
+/* -------------------------------------------------------- */
+@include mat.form-field-overrides((
+  container-height: 48px,
+  container-vertical-padding: 10px,
+  container-text-size: 14px,
+  container-text-line-height: 27px,
+  container-text-weight: 400,
+  container-text-font: $input-font-family,
+  container-text-tracking: none,
+
+  outlined-label-text-color: $form-label-color,
+  outlined-hover-label-text-color: $form-label-color,
+  outlined-focus-label-text-color: $form-label-color,
+
+  outlined-outline-color: $form-border-color,
+  outlined-hover-outline-color: $form-border-color,
+  outlined-focus-outline-color: $form-border-color,
+  outlined-label-text-populated-size: 16px,
+
+  // outlined-outline-width: 100%,
+  // outlined-focus-outline-width: 100%,
+
+  // leading-icon-color: $form-label-color,
+  // outlined-input-text-color: black,
+  // outlined-caret-color: black,
+
+//   outlined-error-label-text-color: red,
+  outlined-error-hover-outline-color: $primary-color,
+  outlined-error-hover-label-text-color: $primary-color,
+  // outlined-error-focus-label-text-color: red,
+));
+
+
+/* MAT LIST */
+/* -------------------------------------------------------- */
+@include mat.list-overrides((
+  list-item-hover-label-text-color: black,
+  list-item-focus-label-text-color: black,
+  list-item-focus-state-layer-color: black,
+  list-item-focus-state-layer-opacity: 0%,
+
+  list-item-label-text-color: black,
+  list-item-hover-state-layer-color: black,
+));
+
+
+/* MAT DATE PICKER */
+/* -------------------------------------------------------- */
+@include mat.datepicker-overrides((
+  toggle-icon-color: black,
+  toggle-active-state-icon-color: black,
+  calendar-navigation-button-icon-color: black,
+  calendar-period-button-icon-color: black,
+  calendar-period-button-text-color: black,
+  calendar-header-text-color: black,
+  calendar-body-label-text-color: black,
+  calendar-date-text-color: black,
+  calendar-container-background-color: white
+  // calendar-date-hover-state-background-color: blue
+  // calendar-date-hover-state-background-color: blue,
+  // calendar-date-today-outline-color: green,
+  // calendar-date-selected-state-background-color: yellow,
+));
+
+
+/* MAT SELECT */
+/* -------------------------------------------------------- */
+@include mat.select-overrides((
+  trigger-text-size: 14px,
+  trigger-text-line-height: 27px,
+  trigger-text-weight: 400,
+  trigger-text-font: $input-font-family,
+  disabled-trigger-text-color: $form-disabled-text-color,
+
+  panel-background-color: white,
+  // enabled-trigger-text-color: black,
+  // enabled-arrow-color: black,
+  // focused-arrow-color: black,
+));
+
+
+/* MAT OPTION */
+/* -------------------------------------------------------- */
+@include mat.option-overrides((
+  selected-state-layer-color: $primary-color,
+  selected-state-label-text-color: white,
+  // hover-state-layer-color: rgba(128, 128, 128, 0.128),
+));
+
+
+/* MAT PAGINATOR */
+/* -------------------------------------------------------- */
+@include mat.paginator-overrides((
+  container-background-color: rgba(0, 0, 0, 0),
+  enabled-icon-color: black,
+  disabled-icon-color: rgba(128, 128, 128, 0.418)
+));
+
+
+/* MAT TABLE */
+/* -------------------------------------------------------- */
+@include mat.table-overrides((
+  background-color: white,
+  row-item-label-text-color: $dark-text-color,
+  row-item-outline-color: $border-color,
+  row-item-label-text-font: $inter-font-family,
+
+  header-headline-color: #000000,
+  header-headline-weight: 600,
+  header-headline-font: $inter-font-family,
+));
+
+
+/* MAT CHIP */
+/* -------------------------------------------------------- */
+@include mat.chips-overrides((
+  outline-color: white,
+  disabled-outline-color: white,
+  label-text-color: black,
+  disabled-label-text-color: black,
+  focus-state-layer-color: white,
+  hover-state-layer-color: white,
+  selected-focus-state-layer-color: white
+));
+
+
+/* MAT TAB */
+/* -------------------------------------------------------- */
+@include mat.tabs-overrides((
+  divider-color: $border-color,
+  // active-indicator-color: red,
+  // active-focus-indicator-color: red,
+  // active-hover-indicator-color: red,
+
+  inactive-label-text-color: $form-label-color,
+  inactive-focus-label-text-color: $form-label-color,
+  inactive-hover-label-text-color: $form-label-color,
+
+  active-label-text-color: $primary-color,
+  active-focus-label-text-color: $primary-color,
+  active-hover-label-text-color: $primary-color,
+));
+
+
+/* MAT MENU */
+/* -------------------------------------------------------- */
+@include mat.menu-overrides((
+  container-color: white,
+));
+
+
+/* MAT CARD */
+/* -------------------------------------------------------- */
+@include mat.card-overrides((
+  subtitle-text-color: $primary-color,
+  elevated-container-color: white,
+  elevated-container-elevation: none,
+));
+
+
+/* MAT DIVIDER */
+/* -------------------------------------------------------- */
+@include mat.divider-overrides((
+  color: rgba(102, 101, 101, 0.144),
+));
+
+
+/* MAT DIALOG */
+/* -------------------------------------------------------- */
+@include mat.dialog-overrides((
+  container-color: white,
+  subhead-color: $rejected,
+  container-max-width: 90vw,
+  with-actions-content-padding: 16px 24px 0px 24px,
+  actions-padding: 12px 24px 16px 24px
+));
+
+
+/* MAT TOOLBAR */
+/* -------------------------------------------------------- */
+@include mat.toolbar-overrides((
+    title-text-font: $primary-font-family
+));
+
+
+/* MAT PROGRESS BAR */
+/* -------------------------------------------------------- */
+// @include mat.progress-bar-overrides((
+//     active-indicator-color: #0DC269,
+//     active-indicator-height: 20px,
+//     track-color: #0000000F,
+//     track-height: 20px,
+//     track-shape: 10px
+// ));
+
+
+/* MAT CHECKBOX */
+/* -------------------------------------------------------- */
+@include mat.checkbox-overrides((
+    label-text-color: #404446,
+    label-text-size: 14px,
+    label-text-line-height: 100%,
+    label-text-weight: 400,
+
+    selected-checkmark-color: #CDCFD0,
+
+    unselected-icon-color: #CDCFD0,
+    unselected-focus-icon-color: #CDCFD0,
+    unselected-hover-icon-color: #CDCFD0,
+
+    selected-focus-state-layer-color: none,
+    selected-hover-state-layer-color: none,
+    selected-pressed-state-layer-color: none,
+
+    unselected-focus-state-layer-color: none,
+    unselected-hover-state-layer-color: none,
+    unselected-pressed-state-layer-color: none
+));
+
+
+/* MAT AUTO COMPLETE */
+/* -------------------------------------------------------- */
+@include mat.autocomplete-overrides((
+    background-color: white,
+
+));

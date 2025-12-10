@@ -1,0 +1,141 @@
+<div id="navigation">
+    <div
+        #sidebar
+        [class.peeking]="isPeeking"
+        [class.open-menu]="isSidebarOpen"
+        [class.close-menu]="userClosedSidebar || isTablet"
+        [style.height]="
+            userClosedSidebar || (!userClosedSidebar && isTablet)
+                ? 'calc(100vh - 64px) !important'
+                : ''
+        "
+        (mouseenter)="onMouseEnterSidebar()"
+        (mouseleave)="onMouseLeaveSidebar()"
+        id="menu"
+    >
+        @if (!userClosedSidebar && !isTablet) {
+        <ng-container [ngTemplateOutlet]="logoWrapper"></ng-container>
+        }
+
+        <mat-divider></mat-divider>
+
+        <app-main-navigation-menu
+            (scrollbar)="onMenuScroll($event)"
+            (menuClick)="onClickMenu()"
+            [isHandset]="isHandset"
+            [isTablet]="isTablet"
+            [menu]="displayMenuItems"
+        >
+        </app-main-navigation-menu>
+
+        <mat-divider></mat-divider>
+    </div>
+
+    <div class="sidenav-content">
+        <mat-toolbar class="app-toolbar">
+            @if (userClosedSidebar || isTablet) {
+            <ng-container [ngTemplateOutlet]="logoWrapper"></ng-container>
+            }
+
+            <app-icon-button
+                class="sidebar-toggle"
+                [style.margin-left]="
+                    userClosedSidebar || isTablet || isHandset ? '10px' : ''
+                "
+                svgIcon="sidebar-toggle"
+                (click)="onToggleMenu()"
+            >
+            </app-icon-button>
+
+            <div class="breadcrumb-container">
+                <app-breadcrumbs></app-breadcrumbs>
+            </div>
+
+            <div class="more-option">
+                <div class="user-card d-flex align-items-center">
+                    <app-user-image
+                        [matMenuTriggerFor]="menu"
+                        class="avatar-wrapper"
+                        [avatarId]="user?.profile_image"
+                    ></app-user-image>
+                    <mat-menu #menu="matMenu">
+                        <div
+                            class="manage-acc"
+                            (click)="onClickManageAccount()"
+                        >
+                            <app-user-image
+                                class="sub-avatar-wrapper"
+                                [avatarId]="user?.profile_image"
+                            ></app-user-image>
+
+                            <div
+                                class="d-flex flex-column justify-content-center align-items-start pt-1"
+                            >
+                                <span class="username">
+                                    {{ user | empFullName : util.currentLang }}
+                                </span>
+                                <p class="position">
+                                    {{ user?.user_credentials?.roles?.name }}
+                                </p>
+                            </div>
+                        </div>
+                        <button mat-menu-item [matMenuTriggerFor]="langMenu">
+                            <img
+                                class="mat-icon flag"
+                                [src]="'/icons/' + util.currentLang + '.webp'"
+                            />
+                            <span>{{
+                                "lang." + util.currentLang | translate
+                            }}</span>
+                        </button>
+                        <button mat-menu-item (click)="onLogout()">
+                            <mat-icon>logout</mat-icon>
+                            <span>{{ "button.logout" | translate }}</span>
+                        </button>
+                    </mat-menu>
+                    <mat-menu #langMenu="matMenu">
+                        @for (lang of util.availableLangs; track $index) {
+                        <button
+                            (click)="util.setDefaultLang(lang)"
+                            mat-menu-item
+                        >
+                            <img
+                                class="mat-icon flag"
+                                [src]="'/icons/' + lang + '.webp'"
+                                [alt]="'flag ' + lang"
+                            />
+                            {{ "lang." + lang | translate }}
+                        </button>
+                        }
+                    </mat-menu>
+                </div>
+            </div>
+        </mat-toolbar>
+
+        <div
+            containerSmoothScroll
+            id="main"
+            (smoothScroll)="onScroll($event)"
+            (scrollLoaded)="onScrollLoaded($event)"
+        >
+            <router-outlet />
+        </div>
+
+        @if (showActionButton && isContentScrolled) {
+        <div class="action-btn" @fade>
+            <app-icon-button icon="north" (click)="moveTop()"></app-icon-button>
+        </div>
+        }
+    </div>
+</div>
+
+<ng-template #logoWrapper>
+    <div
+        [class]="{ shadow: isScrolled }"
+        class="logo-wrapper"
+        [class.close-menu]="userClosedSidebar || isTablet || isHandset"
+        [class.open-menu-handset]="!userClosedSidebar && isHandset"
+    >
+        <div class="logo"></div>
+    </div>
+</ng-template>

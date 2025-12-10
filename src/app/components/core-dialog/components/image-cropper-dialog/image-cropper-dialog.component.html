@@ -1,0 +1,71 @@
+
+<mat-dialog-content>
+    <div class="wrapper">
+        <div class="row">
+            <div class="col-xl-8">
+                <div class="cropper">
+                    <img [src]="resource" #imageCrop>
+                </div>
+
+                <div class="cropper-action d-flex justify-content-between py-3 align-items-center">
+                    <div class="d-flex gutter align-items-center">
+                        <div class="reset d-flex">
+                            <app-icon-button icon="restart_alt" (click)="reset()"></app-icon-button>
+                        </div>
+                        <div class="reverse action-group d-flex">
+                            <app-icon-button icon="swap_vert" (click)="onReverse(Direction.Y)"></app-icon-button>
+                            <app-icon-button icon="swap_horiz" (click)="onReverse(Direction.X)"></app-icon-button>
+                        </div>
+                        <div class="rotate action-group d-flex">
+                            <app-icon-button icon="rotate_left" (click)="onRotate(Direction.Left)"></app-icon-button>
+                            <app-icon-button icon="rotate_right" (click)="onRotate(Direction.Right)"></app-icon-button>
+                        </div>
+                        <div class="zoom action-group d-flex">
+                            <app-icon-button icon="zoom_out" (click)="onZoom(Zoom.Out)"></app-icon-button>
+                            <mat-slider color="primary" [max]="MAX_ZOOM" [min]="MIN_ZOOM">
+                                <input matSliderThumb [value]="zoom" (valueChange)="onZoomChange($event)">
+                            </mat-slider>
+                            <app-icon-button icon="zoom_in" (click)="onZoom(Zoom.In)"></app-icon-button>
+                        </div>
+                    </div>
+                    <div>
+                        <app-icon-button icon="photo_camera" (click)="handleTakeNewPicture()"></app-icon-button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 d-flex align-items-center flex-column">
+                <canvas class="canvas" [width]="WIDTH" [height]="HEIGHT" #canvas></canvas>
+                <div class="mt-3">
+                    <div class="d-flex align-items-center">
+                        <mat-icon>light_mode</mat-icon>
+                        <mat-slider class="slider" color="primary" [max]="200" [min]="0">
+                            <input matSliderThumb [value]="brightness" (valueChange)="handleBrightnessChange($event)">
+                        </mat-slider>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <mat-icon>contrast</mat-icon>
+                        <mat-slider class="slider" color="primary" [max]="200" [min]="0">
+                            <input matSliderThumb [value]="contrast" (valueChange)="handleContrastChange($event)">
+                        </mat-slider>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <mat-icon>crop</mat-icon>
+                        <mat-slider class="slider" color="primary" [max]="150" [min]="50">
+                            <input matSliderThumb [value]="cropSize" (valueChange)="handleCropSizeChange($event)">
+                        </mat-slider>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <app-button icon="logout" class="outline" mat-dialog-close>
+        {{ 'button.close' | translate }}
+    </app-button>
+
+    <app-button icon="crop" (click)="handleCrop()">
+        {{ 'button.crop' | translate }}
+    </app-button>
+</mat-dialog-actions>

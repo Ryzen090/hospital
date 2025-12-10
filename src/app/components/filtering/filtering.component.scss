@@ -1,0 +1,9 @@
+.select-overlay-container-none-search {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    .select-options {
+        height: calc(100% - 5px);
+        overflow: auto;
+    }
+}

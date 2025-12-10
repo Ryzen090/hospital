@@ -1,0 +1,17 @@
+<button
+    tabindex="-1"
+    mat-flat-button
+    [matTooltip]="(tooltip || '') | translate"
+    [matTooltipPosition]="'below'"
+    [matTooltipDisabled]="!tooltip"
+    [matTooltipClass]="'tooltip-edit'"
+    [class]="class ? class : ''"
+    [ngClass]="{
+        'button-reverse': reverse,
+        'button-svg-icon': svgIcon
+    }"
+>
+    @if (icon) {<mat-icon>{{icon}}</mat-icon>}
+    @else if (svgIcon) {<mat-icon [svgIcon]="svgIcon"></mat-icon>}
+    <ng-content></ng-content>
+</button>

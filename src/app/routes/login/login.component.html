@@ -1,0 +1,58 @@
+<div class="login-wrapper overflow-hidden d-flex">
+    <div class="login__form flex-fill p-4 position-relative z-2">
+        <div class="form-wrapper">
+            <div
+                class="d-flex flex-column justify-content-center align-items-center column-gap-5"
+            >
+                <img src="/images/logo.png" alt="login background" />
+            </div>
+
+            <form action="" [formGroup]="form" (submit)="onLogin()">
+                <section>
+                    <label for="" class="opacity-50">{{
+                        "Username" | translate
+                    }}</label>
+                    <mat-form-field appearance="outline">
+                        <input
+                            matInput
+                            type="text"
+                            formControlName="username"
+                        />
+                    </mat-form-field>
+                </section>
+
+                <section>
+                    <label for="" class="opacity-50">{{
+                        "Password" | translate
+                    }}</label>
+                    @defer (on immediate) {
+                    <app-form-input-password
+                        formControlName="password"
+                    ></app-form-input-password>
+                    } @placeholder {
+                    <div class="skeleton"></div>
+                    }
+                </section>
+
+                <section class="mb-3">
+                    @if(isLoading) {
+                    <app-button class="w-100">
+                        <mat-spinner [diameter]="25"> </mat-spinner>
+                    </app-button>
+
+                    } @else {
+                    <app-button
+                        class="w-100"
+                        role="button"
+                        type="submit"
+                        svgIcon="login"
+                        [reverse]="true"
+                    >
+                        <span>{{ "Login" | translate }}</span>
+                    </app-button>
+                    }
+                </section>
+            </form>
+        </div>
+    </div>
+</div>

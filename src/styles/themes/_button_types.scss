@@ -1,0 +1,91 @@
+@use "../variables.scss" as var;
+@use "@angular/material" as mat;
+
+@mixin set-button-color($color: var.$primary-color) {
+    &.mdc-button {
+        // **********----------> mat-stroked-button <----------********** //
+        &.mat-mdc-outlined-button {
+            @include mat.button-overrides(
+                (
+                    outlined-label-text-color: $color,
+                    outlined-outline-color: $color,
+                    outlined-ripple-color: rgba($color, 0.1),
+                    outlined-state-layer-color: $color,
+                )
+            );
+        }
+
+        // **********----------> mat-raised-button <----------********** //
+        &.mat-mdc-raised-button {
+            @include mat.button-overrides(
+                (
+                    protected-label-text-color: $color,
+                    protected-ripple-color: rgba($color, 0.1),
+                    protected-state-layer-color: $color,
+                )
+            );
+        }
+
+        // **********----------> mat-flat-button <----------********** //
+        &.mat-mdc-unelevated-button {
+            @include mat.button-overrides(
+                (
+                    filled-container-color: $color,
+                    filled-label-text-color: #fff
+                )
+            );
+        }
+
+        // **********----------> mat-button <----------********** //
+        &.mat-mdc-button {
+            @include mat.button-overrides(
+                (
+                    text-label-text-color: $color,
+                    text-ripple-color: rgba($color, 0.1),
+                    text-state-layer-color: $color,
+                )
+            );
+        }
+    }
+
+    &.mdc-fab {
+        // **********----------> mat-mini-fab <----------********** //
+        &.mdc-fab--mini {
+            @include mat.fab-overrides(
+                (
+                    small-container-color: $color,
+                    small-foreground-color: #fff,
+                )
+            );
+        }
+
+        // **********----------> mat-fab <----------********** //
+        &.mat-mdc-fab {
+            @include mat.fab-overrides(
+                (
+                    container-color: $color,
+                    foreground-color: #fff,
+                )
+            );
+        }
+    }
+
+    // **********----------> mat-mini-fab <----------********** //
+    &.mdc-fab--mini {
+        @include mat.fab-overrides(
+            (
+                small-container-color: $color,
+                small-foreground-color: #fff,
+            )
+        );
+    }
+
+    // **********----------> mat-icon-button <----------********** //
+    &.mat-mdc-icon-button {
+        @include mat.icon-button-overrides(
+            (
+                icon-color: $color,
+            )
+        );
+    }
+}

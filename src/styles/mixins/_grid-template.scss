@@ -1,0 +1,161 @@
+/* scss-docs-start grid-breakpoints */
+$grid-breakpoints: (
+    /* Mobile */ "xs": 0,
+    /* Tablet */ "sm": 600px,
+    /* Small Laptop */ "md": 960px,
+    /* Large Laptop */ "lg": 1280px,
+    /* Desktop */ "xl": 1920px
+) !default;
+
+$grid-columns: 12;
+$gap: 50;
+
+@mixin grid-template-columns($count) {
+    grid-template-columns: repeat($count, minmax(0, 1fr));
+}
+
+@mixin grid-template-column-none() {
+    grid-template-columns: none;
+}
+
+@mixin grid-template-rows($count) {
+    grid-template-rows: repeat($count, minmax(0, 1fr));
+}
+
+@mixin grid-template-row-none() {
+    grid-template-rows: none;
+}
+
+@mixin column-spans($count) {
+    grid-column: span $count / span $count;
+}
+
+@mixin column-span-full() {
+    grid-column: 1 / -1;
+}
+
+@mixin column-span-auto() {
+    grid-column: auto;
+}
+
+@mixin row-spans($count) {
+    grid-row: span $count / span $count;
+}
+
+@mixin row-span-full() {
+    grid-row: 1 / -1;
+}
+
+@mixin row-span-auto() {
+    grid-row: auto;
+}
+
+.grid {
+    display: grid !important;
+}
+
+/* Specific screens */
+@each $name, $breakpoint in $grid-breakpoints {
+    @media screen and (min-width: $breakpoint) {
+        /* Grid Template Columns */
+        .g-col-#{$name}-none {
+            @include grid-template-column-none();
+        }
+
+        @for $i from 1 through $grid-columns {
+            .g-col-#{$name}-#{$i} {
+                @include grid-template-columns($i);
+            }
+        }
+
+        /* Grid Template Rows */
+        .g-row-#{$name}-none {
+            @include grid-template-row-none();
+        }
+
+        @for $i from 1 through $grid-columns {
+            .g-row-#{$name}-#{$i} {
+                @include grid-template-rows($i);
+            }
+        }
+
+        /* Grid Column Start / End */
+        .g-col-span-#{$name}-auto {
+            @include column-span-auto();
+        }
+
+        .g-col-span-#{$name}-full {
+            @include column-span-full();
+        }
+
+        @for $i from 1 through $grid-columns {
+            .g-col-span-#{$name}-#{$i} {
+                @include column-spans($i);
+            }
+        }
+
+        /* Grid Row Start / End*/
+        .g-row-span-#{$name}-auto {
+            @include row-span-auto();
+        }
+
+        .g-row-span-#{$name}-full {
+            @include row-span-full();
+        }
+
+        @for $i from 1 through $grid-columns {
+            .g-row-span-#{$name}-#{$i} {
+                @include row-spans($i);
+            }
+        }
+    }
+}
+
+/* Grid Template Columns with not specific screens */
+.col-none {
+    @include grid-template-column-none();
+}
+
+@for $i from 1 through $grid-columns {
+    .g-col-#{$i} {
+        @include grid-template-columns($i);
+    }
+}
+
+/* Grid Column Start / End with not specific screens */
+.col-span-auto {
+    @include column-span-auto();
+}
+
+.col-span-full {
+    @include column-span-full();
+}
+
+@for $i from 1 through $grid-columns {
+    .g-col-span-#{$i} {
+        @include column-spans($i);
+    }
+}
+
+/* Grid Row Start / End with not specific screens */
+.row-span-auto {
+    @include row-span-auto();
+}
+
+.row-span-full {
+    @include row-span-full();
+}
+
+@for $i from 1 through $grid-columns {
+    .g-row-span-#{$i} {
+        @include row-spans($i);
+    }
+}
+
+.place-items-center {
+    place-items: center;
+}
+
+.place-content-center {
+    place-content: center;
+}

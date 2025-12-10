@@ -1,0 +1,77 @@
+@use "../../../styles/variables.scss" as var;
+
+.historical-container {
+    display: flex;
+    gap: 10px;
+
+    .tab-custom {
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        min-width: 230px;
+        border-radius: 8px;
+        color: black !important;
+        z-index: 100;
+        height: fit-content;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-right: 1px solid #0000000F;
+
+        .title {
+            width: 100%;
+            text-align: start;
+            padding-bottom: 0;
+
+            h2 {
+                font-size: 18px;
+                font-weight: 700;
+                line-height: 100%;
+                color: #090A0A;
+            }
+        }
+
+        .timeline {
+            width: 100%;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .timeline ul {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            list-style-type: none;
+            padding: 14px 10px;
+            width: max-content;
+            overflow: hidden;
+        }
+
+        .timeline li {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 5px 10px;
+            height: 46px;
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 100%;
+
+            &:hover {
+                background-color: #F9F9F9;
+                color: #CB2D3E;
+            }
+
+            &.active {
+                background-color: #E93D401A;
+                color: #CB2D3E;
+            }
+        }
+    }
+
+    .main-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}

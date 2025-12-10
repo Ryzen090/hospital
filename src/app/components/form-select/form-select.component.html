@@ -1,0 +1,37 @@
+<mat-form-field [class]="{'form-field': true, 'mdc-notched-outline-disabled': disabled}" appearance="outline" floatLabel="always" [hideRequiredMarker]="false">
+    @if (label()) {<mat-label>{{(label() || '') | translate}}  <span [class.required]="control?.touched && control?.invalid" [class.validate]="validator"></span></mat-label>}
+    @if (prefixIcon()) {<mat-icon class="icon-select-picker" [class.icon-invalid]="control?.touched && control?.invalid" [class]="{'overlay-open': _opened, 'disabled': disabled}" matPrefix>{{prefixIcon()}}</mat-icon>}
+    @else if (suffixIcon()) {<mat-icon class="icon-select-picker" [class.icon-invalid]="control?.touched && control?.invalid" [class]="{'overlay-open': _opened, 'disabled': disabled}" matSuffix>{{suffixIcon()}}</mat-icon>}
+    @else if (prefixSvgIcon()) {<mat-icon class="icon-select-picker" [class.icon-invalid]="control?.touched && control?.invalid" [class]="{'overlay-open': _opened, 'disabled': disabled}" matPrefix [svgIcon]="prefixSvgIcon()"></mat-icon>}
+    @else if (sufixSvgIcon()) {<mat-icon class="icon-select-picker" [class.icon-invalid]="control?.touched && control?.invalid" [class]="{'overlay-open': _opened, 'disabled': disabled}" matSuffix [svgIcon]="sufixSvgIcon()"></mat-icon>}
+
+    <mat-select hideSingleSelectionIndicator class="select" [formControl]="form" (selectionChange)="onSelectChange($event)" (opened)="_opened = true;" (closed)="_opened = false;"
+        [required]="required()" [errorStateMatcher]="matcher" (blur)="onBlur()">
+        <div [class]="enableSearch() ? 'select-overlay-container' : 'select-overlay-container-none-search'">
+          <!-- <ng-container *ngIf="enableSearch()">
+              <div class="custom-select-options-container">
+                  <div class="m-form search">
+                      <input type="text" class="form-control txt-search"
+                          [formControl]="search"
+                          (keydown.enter)="onSearchSubmit($event)"
+                          (keydown.space)="$event.stopPropagation()"
+                          [placeholder]="(searchPlaceholder() || 'search') | translate" />
+                  </div>
+              </div>
+          </ng-container> -->
+          <div #listElement class="select-options" containerSmoothScroll #listContainer="containerSmoothScroll" (smoothscroll)="onListScroll($event)">
+              <mat-option *ngFor="let option of options" [value]="option.value">
+                  {{ option.viewValue }}
+              </mat-option>
+              @if (options.length === 0) {
+                <app-empty-list></app-empty-list>
+              }
+          </div>
+        </div>
+    </mat-select>
+    @if ((control?.touched && control?.invalid)) {
+        <mat-error>
+            <!-- {{ getErrorMessage() }} -->
+        </mat-error>
+    }
+</mat-form-field>

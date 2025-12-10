@@ -1,0 +1,68 @@
+.mat-tab-circle {
+    .mat-mdc-tab-link-container {
+        border-bottom: 0px;
+
+        .mat-mdc-tab-header {
+            border: none;
+        }
+
+        .mat-mdc-tab-links {
+            gap: 8px;
+
+            .mat-mdc-tab-link {
+                border: 1px solid #e3e3e3;
+                border-radius: 50px;
+                background: transparent;
+
+                &.mdc-tab--active {
+                    &:hover {
+                        .mdc-tab {
+                            &__text-label {
+                                color: #fff;
+                            }
+                        }
+                    }
+
+                    &:focus {
+                        .mdc-tab {
+                            &__text-label {
+                                color: #fff;
+                            }
+                        }
+                    }
+
+                    .mdc-tab {
+                        &__text-label {
+                            color: #fff;
+                        }
+                    }
+                }
+
+                .mat-ripple {
+                    border-radius: 50px;
+                }
+
+                .mdc-tab {
+                    &__ripple {
+                        &::before {
+                            border-radius: 50px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .mdc-tab-indicator {
+            &__content {
+                height: 100%;
+                background: linear-gradient(
+                    266.78deg,
+                    #cb2d3e 0%,
+                    #ef473a 100%
+                );
+                border-top: 0px;
+                border-radius: 50px !important;
+            }
+        }
+    }
+}

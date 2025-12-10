@@ -1,0 +1,60 @@
+@use "../../../styles/variables.scss" as *;
+
+.empty-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+    font-size: 16px;
+
+    p {
+        margin: 0;
+    }
+
+    .main-text {
+        font-weight: 700;
+        font-size: 18px;
+        color: $dark-text-color;
+    }
+
+    .sub-text {
+        font-weight: 400;
+        font-size: 14px;
+        color: $light-text-color;
+    }
+
+    mat-icon {
+        --size: 180px;
+        width: var(--size);
+        height: var(--size);
+    }
+
+    // .main-emp {
+    //     font-size: 18px;
+    //     margin: 10px 0;
+    //     color: black !important;
+    //     font-weight: bold !important;
+    // }
+
+    // .desc-emp {
+    //     margin: 5px 0;
+    //     font-size: 13px;
+    //     color: #898989;
+    //     font-weight: normal;
+    // }
+}
+
+.medium {
+    mat-icon {
+        width: 148px !important;
+        height: 148px !important;
+    }
+}
+
+.small {
+    mat-icon {
+        width: 98px !important;
+        height: 98px !important;
+    }
+}

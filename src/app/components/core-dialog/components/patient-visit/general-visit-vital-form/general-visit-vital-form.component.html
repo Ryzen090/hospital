@@ -1,0 +1,53 @@
+<div class="container">
+    <div class="m-container">
+        <div class="row" [formGroup]="formGroup">
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.systolic" formControlName="systolic"></app-input>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.diastolic" formControlName="diastolic"></app-input>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.temperature" formControlName="temperature"></app-input>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.heart_rate" formControlName="heart_rate"></app-input>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.respiration_rate" formControlName="resiration_rate"></app-input>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.blood_oxygen" formControlName="blood_oxygen"></app-input>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.weight" formControlName="weight"></app-input>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.height" formControlName="height"></app-input>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.urine_output" formControlName="urine_output"></app-input>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <app-input label="label.blood_sugar" formControlName="blood_sugar"></app-input>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <app-select label="label.avpu" formControlName="avpu">
+                    @for (item of avpuTypes; track $index) {
+                        <mat-option [value]="item.code">
+                            {{item.name | translate}}
+                        </mat-option>
+                    }
+                </app-select>
+            </div>
+        </div>
+    </div>
+    @if (!data) {
+        <div class="row">
+            <div class="col-md-12 col-sm-12 d-flex-row gap-2 justify-content-end">
+                <app-button class="outline" svgIcon="save" (click)="onSaveAndNew()">{{"button.save_and_new"|translate}}</app-button>
+                <app-button svgIcon="save" (click)="onSaveAndClose()">{{"button.save_and_close"|translate}}</app-button>
+            </div>
+        </div>
+    }
+</div>

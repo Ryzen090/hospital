@@ -1,0 +1,98 @@
+stages:
+    - build
+    - deploy
+
+build:dev:
+    stage: build
+    image: docker:cli
+    script:
+        - echo "Start build..."
+        # create environment.ts to prevent error because it ignore
+        - cp ./src/environments/environment.$CI_COMMIT_BRANCH.ts ./src/environments/environment.ts
+        # Build the container image
+        - docker login -u $DOCKER_USER -p $DOCKER_PASSWORD $DOCKER_SERVER
+        - docker build --cache-from $DOCKER_SERVER/$CI_PROJECT_NAME-$CI_COMMIT_BRANCH --build-arg "configuration=$CI_COMMIT_BRANCH" -t $DOCKER_SERVER/$CI_PROJECT_NAME-$CI_COMMIT_BRANCH .
+        # Push the container image to the registry
+        - docker push $DOCKER_SERVER/$CI_PROJECT_NAME-$CI_COMMIT_BRANCH
+        # Cleanup by removing the local image
+        - docker image rm $DOCKER_SERVER/$CI_PROJECT_NAME-$CI_COMMIT_BRANCH
+    only:
+        - dev
+
+deploy:dev:
+    stage: deploy
+    image: polygramdev/rsync
+    before_script:
+        - echo "Before script..."
+        - eval $(ssh-agent -s)
+        - echo "$PROXY_DC_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
+        - mkdir -p ~/.ssh
+        - chmod 700 ~/.ssh
+    script:
+        - echo "Deploy starting..."
+        # Host 01
+        - echo $PROXY_DEV_APP_HOST_01
+        - ssh -o StrictHostKeyChecking=no $PROXY_DC_USER@$PROXY_DEV_APP_HOST_01 'exit'
+        - ssh $PROXY_DC_USER@$PROXY_DEV_APP_HOST_01 "mkdir -p $CI_PROJECT_NAME"
+        - scp docker-compose.yaml $PROXY_DC_USER@$PROXY_DEV_APP_HOST_01:~/$CI_PROJECT_NAME
+        - ssh $PROXY_DC_USER@$PROXY_DEV_APP_HOST_01 "docker login -u $DOCKER_USER -p $DOCKER_PASSWORD $DOCKER_SERVER"
+        - ssh $PROXY_DC_USER@$PROXY_DEV_APP_HOST_01 "cd $CI_PROJECT_NAME && docker compose pull && docker compose down && docker compose up -d"
+        # Finish
+        - echo "Deploy finished"
+    environment:
+        name: $CI_COMMIT_BRANCH
+    only:
+        - dev
+    dependencies:
+        - build:dev
+
+build:staging:
+    stage: build
+    image: docker:cli
+    tags:
+        - nssf-stg
+    script:
+        - echo "Start build..."
+        # create environment.ts to prevent error because it ignore
+        - cp ./src/environments/environment.$CI_COMMIT_BRANCH.ts ./src/environments/environment.ts
+        # Build the container image
+        - docker login -u $DOCKER_USER -p $DOCKER_PASSWORD $DOCKER_SERVER
+        - docker build --cache-from $DOCKER_SERVER/$CI_PROJECT_NAME-$CI_COMMIT_BRANCH --build-arg "configuration=$CI_COMMIT_BRANCH" -t $DOCKER_SERVER/$CI_PROJECT_NAME-$CI_COMMIT_BRANCH .
+        # Push the container image to the registry
+        - docker push $DOCKER_SERVER/$CI_PROJECT_NAME-$CI_COMMIT_BRANCH
+        # Cleanup by removing the local image
+        - docker image rm $DOCKER_SERVER/$CI_PROJECT_NAME-$CI_COMMIT_BRANCH
+    only:
+        - staging
+
+deploy:staging:
+    stage: deploy
+    image: polygramdev/rsync
+    tags:
+        - nssf-stg
+    before_script:
+        - echo "Before script..."
+        - eval $(ssh-agent -s)
+        - echo "$STG_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
+        - mkdir -p ~/.ssh
+        - chmod 700 ~/.ssh
+    script:
+        - echo "Deploy starting..."
+        # Host 01
+        - echo $STG_HOST_01
+        - ssh -o StrictHostKeyChecking=no $STG_USER@$STG_HOST_01 'exit'
+        - ssh $STG_USER@$STG_HOST_01 "mkdir -p $CI_PROJECT_NAME"
+        - scp docker-compose-stg.yml $STG_USER@$STG_HOST_01:~/$CI_PROJECT_NAME
+        - ssh $STG_USER@$STG_HOST_01 "docker login -u $DOCKER_USER -p $DOCKER_PASSWORD $DOCKER_SERVER"
+        - ssh $STG_USER@$STG_HOST_01 "cd $CI_PROJECT_NAME-$CI_COMMIT_BRANCH &&
+          docker compose -f docker-compose-stg.yml pull &&
+          docker compose -f docker-compose-stg.yml down &&
+          docker compose -f docker-compose-stg.yml up -d"
+        # Finish
+        - echo "Deploy finished"
+    environment:
+        name: $CI_COMMIT_BRANCH
+    only:
+        - staging
+    dependencies:
+        - build:staging

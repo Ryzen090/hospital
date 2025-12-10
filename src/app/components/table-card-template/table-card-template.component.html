@@ -1,0 +1,86 @@
+<ng-container *ngTemplateOutlet="card; context: { $implicit: value() }">
+</ng-container>
+<ng-template #card let-data>
+    @for (item of data.list; track $index) {
+    <mat-card class="card-container" (click)="onClickItem(item)">
+        <mat-card-content class="card-info">
+            <div class="index">
+                <h1>{{getPropertyValue(item.queue_number)}}</h1>
+                <div class="index-border"></div>
+            </div>
+            <div class="main-info">
+                <div class="top-info">
+                    <div class="pateint-info">
+                        <span>{{getPropertyValue(item.patient_profiles.last_name + ' ' +
+                            item.patient_profiles.first_name)}}</span>
+                        <p>{{getPropertyValue(item.visit_date) | localizePipe }} {{' '}}
+                            {{getPropertyValue(item.visit_date) | timePipe}}</p>
+                    </div>
+                </div>
+                <div class="bottom-info">
+                    <div class="row detail">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="grid-data">
+                                <span class="label">{{ "table.visit_no" | translate }}
+                                </span>
+                                <span class="value">
+                                    <ng-container>
+                                        {{getPropertyValue(item.visit_code)}}
+                                    </ng-container>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="grid-data">
+                                <span class="label">{{ "label.patient.age" | translate }}
+                                </span>
+                                <span class="value">
+                                    <ng-container>
+                                        {{getPropertyValue(item.patient_profiles.date_of_birth) | ageGender:
+                                        getPropertyValue(item.patient_profiles.gender)}}
+                                    </ng-container>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="grid-data">
+                                <span class="label">{{ "label.visit_type" | translate }}
+                                </span>
+                                <span class="value">
+                                    <ng-container>
+                                        {{getPropertyValue(item.type_visits)}}
+                                    </ng-container>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="grid-data">
+                                <span class="label">{{ "label.department" | translate }}
+                                </span>
+                                <span class="value">
+                                    <ng-container>
+                                        {{getPropertyValue(item.departments)}}
+                                    </ng-container>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    }
+    @if(data.list?.length == 0 || data.list == null) {
+    <div class="m-container bg-normal">
+        <app-empty-list></app-empty-list>
+    </div>
+    }
+    @if(data?.pagination) {
+    <mat-paginator [length]="data?.pagination?.total" [pageIndex]="data?.pagination?.page - 1"
+        [pageSize]="data?.pagination?.limit" [pageSizeOptions]="pageSizeOptions" (page)="onClickPageChange($event)"
+        showFirstLastButtons>
+        <div class="mat-mdc-paginator-touch-target">
+        </div>
+    </mat-paginator>
+    }
+</ng-template>

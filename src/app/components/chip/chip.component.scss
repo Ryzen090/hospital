@@ -1,0 +1,145 @@
+@use "../../../styles/variables.scss" as var;
+
+.chip-list-holder {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.chip-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 2px;
+    gap: 8px;
+
+    .contain-status {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-top: 2px;
+    }
+
+    p {
+        font-weight: normal;
+        font-size: 14px;
+        margin-top: 0;
+        margin-bottom: 0;
+        line-height: 1.1;
+    }
+
+    .sub-value {
+        margin: 0;
+        padding: 0;
+        font-size: 12px;
+        color: var.$form-label-color;
+    }
+
+    .chip-value {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+@mixin beautify-chip($color) {
+    background: $color !important;
+}
+
+@mixin beautify-bg-chip($color) {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    height: 37px !important;
+    min-width: 123px !important;
+    border-radius: 30px !important;
+    background: $color !important;
+}
+
+.m-draft {
+  @include beautify-chip(#777777);
+}
+
+.m-inactive {
+    @include beautify-chip(red);
+}
+
+.m-defualt {
+    @include beautify-chip(rgb(30, 226, 30));
+}
+
+.m-pending {
+    @include beautify-chip(#ffb323);
+}
+
+.m-new_visit {
+    @include beautify-chip(#48A7F8);
+}
+
+.m-new {
+    @include beautify-chip(#48A7F8);
+}
+
+.m-completed {
+    @include beautify-chip(#23c16b);
+}
+
+.m-paid {
+    @include beautify-chip(#23c16b);
+}
+
+.m-approved, .m-active {
+    @include beautify-chip(#23C16B)
+}
+
+.bg-new_visit {
+    @include beautify-bg-chip(#26BEFE1A);
+}
+
+.bg-new {
+    @include beautify-bg-chip(#48A7F833);
+}
+
+.bg-draft {
+    @include beautify-bg-chip(red);
+}
+
+.bg-pending {
+    @include beautify-bg-chip(#FFB3231A);
+}
+
+.bg-completed {
+    @include beautify-bg-chip(#23C16B1A);
+}
+
+.bg-nurse_acknowledged {
+    @include beautify-bg-chip(#D76A401A);
+}
+
+.bg-doctor_acknowledged {
+    @include beautify-bg-chip(#9747FF1A);
+}
+
+.m-nurse_acknowledged {
+    @include beautify-chip(#D76A40);
+}
+
+.m-doctor_acknowledged {
+    @include beautify-chip(#9747FF);
+}
+
+.m-process_billing {
+    @include beautify-chip(#00C7BE);
+}
+.m-ordered {
+    @include beautify-chip(#FFB323);
+}
+
+.m-chip {
+    @include beautify-chip(var(--color));
+}

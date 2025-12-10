@@ -1,0 +1,21 @@
+<div class="form-container">
+    <mat-form-field [class]="{'form-field': true, 'mdc-notched-outline-disabled': disabled}" appearance="outline" floatLabel="always">
+        @if (label()) {<mat-label>{{ label() ? (label() | translate) : ''}}</mat-label>}
+
+        <input matInput type="text" [placeholder]="placeholder()" (change)="onInputChange($event)" [formControl]="inputControl" [matAutocomplete]="auto">
+        <mat-autocomplete #auto="matAutocomplete" hideSingleSelectionIndicator (optionSelected)="onOptionSelected($event)">
+            @for (option of filteredOptions | async; track option.name) {
+                <mat-option [value]="option.name">{{ option.name }}</mat-option>
+            }
+        </mat-autocomplete>
+
+        @if (prefixIcon()) {<mat-icon matPrefix>{{prefixIcon()}}</mat-icon>}
+        @else if (suffixIcon()) {<mat-icon matSuffix>{{suffixIcon()}}</mat-icon>}
+        @else if (prefixSvgIcon()) {<mat-icon matPrefix [svgIcon]="prefixSvgIcon()"></mat-icon>}
+        @else if (sufixSvgIcon()) {<mat-icon matSuffix [svgIcon]="sufixSvgIcon()"></mat-icon>}
+    </mat-form-field>
+
+    @if (isLoading) {
+        <mat-progress-bar mode="indeterminate" class="progress-bar"></mat-progress-bar>
+    }
+</div>

@@ -1,0 +1,181 @@
+<div class="m-table-container" [class.show-shadow]="setup.showShadow" [formGroup]="setup['formGroup']">
+    <div class="table-container" appTableSmoothScroll>
+        <table mat-table [dataSource]="recordDataSource">
+
+
+            <!----------------------------------------------------------------------------------------->
+            <!-- COLUMN ORDER -->
+            <!----------------------------------------------------------------------------------------->
+            @if (setup.showOrder && setup.columns.length > 0) {
+            <ng-container matColumnDef="no" sticky>
+                <th mat-header-cell *matHeaderCellDef class="sticky-left">
+                    {{ "table.no" | translate }}
+                </th>
+                <td mat-cell *matCellDef="let element; let number = index" class="sticky-left">
+                    {{ number + 1 }}
+                </td>
+            </ng-container>
+            }
+
+
+            <!----------------------------------------------------------------------------------------->
+            <!-- COLUMNS DYNAMIC -->
+            <!----------------------------------------------------------------------------------------->
+            @for (col of setup.columns; track col.colDef; let first = $first; let last = $last;) {
+            <ng-container [matColumnDef]="col.colDef" [sticky]="(col.sticky) || (first && !setup.showOrder)"
+                [stickyEnd]="(col.stickyEnd) || (last && !setup.showAction)">
+
+
+                <th mat-header-cell *matHeaderCellDef [class]="col.class ? col.class : ''" [ngClass]="{
+                            'text-nowrap': true,
+                            'sticky-left': (col.sticky) || (first && !setup.showOrder),
+                            'sticky-right': (col.stickyEnd) || (last && !setup.showAction),
+                        }">
+
+
+                    @if (col.title | isNotString) {
+                    @for (ctitle of col.title; track $index) {
+                    {{ctitle | translate}}
+                    }
+
+
+                    } @else {
+                    {{col.title + "" | translate}}
+
+
+                    }
+
+                </th>
+
+                <td mat-cell *matCellDef="let element; let i = index" [class]="col.class ? col.class : ''"
+                    [class.td-formgroup]="['input-text', 'input-number', 'select', 'auto-complete'].includes(col.colDef)"
+                    [class.text-nowrap]="true" [class.sticky-left]="col?.sticky || (first && !setup.showOrder)"
+                    [class.sticky-right]="col?.stickyEnd || (last && !setup.showAction)" [formGroup]="element"
+                    [ngClass]="col?.width ? ('width-' + col.width) : ''">
+
+                    @if (['input-text', 'input-number'].includes(col.type)) {
+                    <app-input class="mat-form-hide-subscript" [isPositiveOnly]="true"
+                        [ngClass]="col?.width ? ('width-' + col.width) : ''" [type]="col.type.split('-')[1]"
+                        [formControl]="element.controls[col.colDef]" (change)="handleControlChange(element, col)">
+                    </app-input>
+
+                    }
+
+                    @else if (col.type == 'auto-complete' && col?.autoCompleteSource) {
+                    <app-auto-complete class="mat-form-hide-subscript" [formControl]="element.controls[col.colDef]"
+                        [url]="col.autoCompleteSource!" (selectChange)="handleControlChange(element, col)">
+                    </app-auto-complete>
+
+                    }
+
+                    @else if (col.type == 'select-filter' && col?.selectFilterSource) {
+                    <app-select-filter sufixSvgIcon="select-picker" class="mat-form-hide-subscript"
+                        [formControl]="element.controls[col.colDef]" [url]="col?.selectFilterSource!"
+                        (selectionChange)="selectFilterHandleControlChange(element, $event, col)">
+                        @for (item of col.selectionSource || []; track $index) {
+                        @if (col.displayWithCode) {
+                        <mat-option [value]="item[col.optionValue || '_id']">
+                            {{item?.code}} {{'-'}} {{ item | translateObject }}
+                        </mat-option>
+                        } @else {
+                        <mat-option [value]="item[col.optionValue || '_id']">
+                            {{ item | translateObject }}
+                        </mat-option>
+                        }
+                        }
+                    </app-select-filter>
+
+                    } @else if (col.type == 'select') {
+                    <app-select class="mat-form-hide-subscript" [ngClass]="col?.width ? ('width-' + col.width) : ''"
+                        [formControl]="element.controls[col.colDef]" (selectChange)="handleControlChange(element, col)">
+
+                        <mat-option [value]="null">
+                            {{ baseOptionData | translateObject : lang }}
+                        </mat-option>
+
+                        @for (item of col.selectionSource || []; track $index) {
+                        @if (col.displayWithCode) {
+                        <mat-option [value]="item[col.optionValue || '_id']">
+                            {{item?.code}} {{'-'}} {{ item | translateObject }}
+                        </mat-option>
+                        } @else {
+                        <mat-option [value]="item[col.optionValue || '_id']">
+                            {{ item | translateObject }}
+                        </mat-option>
+                        }
+                        }
+                    </app-select>
+
+                    } @else {
+                    {{ element.get(col.colDef)?.value }}
+
+
+                    }
+
+                </td>
+            </ng-container>
+            }
+
+
+            <!----------------------------------------------------------------------------------------->
+            <!-- COLUMN ACTIONS -->
+            <!----------------------------------------------------------------------------------------->
+            @if (setup.showAction && setup.showSticky && setup.columns.length > 0) {
+            <ng-container matColumnDef="action" stickyEnd>
+                <th mat-header-cell *matHeaderCellDef class="action-col text-right sticky-right">{{ "table.action" |
+                    translate }}
+                </th>
+                <td mat-cell *matCellDef="let element; let i = index;" class="action-col sticky-right">
+                    <div class="table-action-btns">
+
+                        @if (setup.actionHandlers.show_delete_btn_if?.(element)) {
+                        <app-icon-button (click)="onDeleteRow(i)" svgIcon="delete"></app-icon-button>
+                        }
+
+                        @if (setup.actionHandlers.show_edit_btn_if?.(element)) {
+                        <app-icon-button (click)="onEditRow(i, element.value)" svgIcon="edit"></app-icon-button>
+                        }
+
+                    </div>
+                </td>
+            </ng-container>
+            } @else {
+            <ng-container matColumnDef="action">
+                <th mat-header-cell *matHeaderCellDef class="action-col text-right">{{ "action" | translate }}
+                </th>
+                <td mat-cell *matCellDef="let element; let i = index;" class="action-col">
+                    <div class="table-action-btns">
+
+                        @if (setup.actionHandlers.show_delete_btn_if?.(element)) {
+                        <app-icon-button (click)="onDeleteRow(i)" svgIcon="delete"></app-icon-button>
+                        }
+
+                        @if (setup.actionHandlers.show_edit_btn_if?.(element)) {
+                        <app-icon-button (click)="onEditRow(i, element.value)" svgIcon="edit"></app-icon-button>
+                        }
+
+                    </div>
+                </td>
+            </ng-container>
+            }
+
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+    </div>
+</div>
+
+<app-empty-list [isEmpty]="isEmpty"></app-empty-list>
+
+
+<!----------------------------------------------------------------------------------------->
+<!-- EMPTY VALUE TEMPLATE -->
+<!----------------------------------------------------------------------------------------->
+<ng-template #emptyValue let-col="col">
+    @if (col.useNumberFormat) {
+    <ng-container>0</ng-container>
+    } @else {
+    <ng-container>-</ng-container>
+    }
+</ng-template>
